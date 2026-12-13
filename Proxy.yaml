@@ -220,3 +220,5 @@ payload:
   - DOMAIN,esim.redbullmobile.us
   # LaunchDarkly：客户端功能开关实时配置流（共享 SaaS 精确匹配）
   - DOMAIN,clientstream.launchdarkly.com
+  # Corporate Tools：美国公司注册与在线客服（统一代理出口）
+  - DOMAIN-SUFFIX,corporatetools.com

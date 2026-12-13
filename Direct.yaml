@@ -308,3 +308,5 @@ payload:
   - DOMAIN-SUFFIX,yesss.at
   # Open-Meteo：免费天气接口，直连更快
   - DOMAIN-SUFFIX,open-meteo.com
+  # Timor Tech：中国法定节假日查询接口
+  - DOMAIN-SUFFIX,timor.tech
