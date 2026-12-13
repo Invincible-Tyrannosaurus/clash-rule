@@ -216,3 +216,7 @@ payload:
   - DOMAIN-SUFFIX,parallels.com
   # Better Stack：直连超时，走代理恢复正常
   - DOMAIN-SUFFIX,betterstack.net
+  # Red Bull Mobile：美国 eSIM 官网与服务
+  - DOMAIN,esim.redbullmobile.us
+  # LaunchDarkly：客户端功能开关实时配置流（共享 SaaS 精确匹配）
+  - DOMAIN,clientstream.launchdarkly.com
