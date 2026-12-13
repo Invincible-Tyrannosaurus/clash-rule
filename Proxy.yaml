@@ -204,3 +204,15 @@ payload:
   - DOMAIN-SUFFIX,huan.baby
   # 用途不明
   - DOMAIN-SUFFIX,huawei8.live
+  # Recombee：MissAV 推荐接口（共享 SaaS 精确匹配）
+  - DOMAIN,client-rapi-missav.recombee.com
+  # VOXI：英国运营商官网
+  - DOMAIN-SUFFIX,voxi.co.uk
+  # Shifter：海外代理服务
+  - DOMAIN-SUFFIX,shifter.io
+  # GoCertify：第三方认证静态资源（精确匹配）
+  - DOMAIN,assets.gocertify.me
+  # Parallels：官网与大文件下载
+  - DOMAIN-SUFFIX,parallels.com
+  # Better Stack：直连超时，走代理恢复正常
+  - DOMAIN-SUFFIX,betterstack.net

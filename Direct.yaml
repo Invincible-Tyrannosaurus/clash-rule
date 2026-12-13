@@ -300,3 +300,11 @@ payload:
   - DOMAIN-SUFFIX,wd-red.com
   # 用途不明
   - DOMAIN-KEYWORD,wd-gold
+  # Public Space：Mac 小工具官网
+  - DOMAIN-SUFFIX,publicspace.net
+  # GigSky：eSIM 服务接口
+  - DOMAIN-SUFFIX,gigsky.com
+  # yesss!：奥地利运营商登录与自助页
+  - DOMAIN-SUFFIX,yesss.at
+  # Open-Meteo：免费天气接口，直连更快
+  - DOMAIN-SUFFIX,open-meteo.com
