@@ -14,3 +14,12 @@ DOMAIN,vodafoneuk.digital.nuance.com
 DOMAIN,media-uk1.digital.nuance.com
 # Vodafone UK / VOXI 的 Wi-Fi 通话网关（只认英国 IP；能否经英国节点打通待实测）
 DOMAIN-SUFFIX,mnc015.mcc234.pub.3gppnetwork.org
+# Vesta：Vodafone UK / VOXI 付款页的反欺诈采集（付款后同分钟触发；共享平台精确匹配，须和付款页同出口）
+DOMAIN,dcv7.service.vesta.io
+# Vodafone 集团接口（打开 VOXI 页面时请求；vodafone.com 是全球站，精确匹配）
+DOMAIN,gcpsmapi.vodafone.com
+# Vodafone UK 新在线客服通道（StratusCX / Genesys Cloud 伦敦区，共享平台精确匹配）
+DOMAIN,deployments.stratuscx.com
+DOMAIN,www.messenger.stratuscx.com
+DOMAIN,apps.euw2.pure.cloud
+DOMAIN,api-cdn.euw2.pure.cloud

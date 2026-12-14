@@ -12,3 +12,15 @@ DOMAIN-SUFFIX,ifastgb.com
 DOMAIN-SUFFIX,fsm.global
 # Remitly：跨境汇款（域名等实际使用时按连接记录补全）
 DOMAIN-SUFFIX,remitly.com
+# OCBC 新加坡旧域名（与 ocbc.com 同一张证书）
+DOMAIN-SUFFIX,ocbc.com.sg
+# FundSupermart：iFAST 集团域名，打开 iFAST App 时同秒请求（与 fsm.global 同一张证书）
+DOMAIN-SUFFIX,fundsupermart.com
+# iFAST Global Bank 在线客服（Azure 共享平台，精确匹配）
+DOMAIN,communication-services-igb-ai-cs-prod.uk.communication.azure.com
+# Zimperium：iFAST App 内嵌的运行时安全 / 风控组件（共享平台，精确匹配，和银行同出口）
+DOMAIN,cdn.zimperium.com
+DOMAIN,eu01.zimperium.com
+DOMAIN,eu01-cdn.zimperium.com
+# Remitly 后端接口与媒体域
+DOMAIN-SUFFIX,remitly.io

@@ -11,3 +11,8 @@ DOMAIN,mka.prod.ondemandconnectivity.com
 DOMAIN-SUFFIX,one.nz
 # DITO：菲律宾运营商官网、App、实名登记
 DOMAIN-SUFFIX,dito.ph
+# Amdocs eSIM 平台：A1 / yesss! 的 eSIM 写卡配置（和 Thales 写卡同秒出现；共享平台精确匹配）
+DOMAIN,esim-es-open-prod-aoneat.esimcloud.net
+# umlaut：One NZ App 里的网络测速组件（共享平台，精确匹配）
+DOMAIN,vfnz-dus.sdk.crowd-umlaut.com
+DOMAIN,vfnz-ul.sdk.crowd-umlaut.com
