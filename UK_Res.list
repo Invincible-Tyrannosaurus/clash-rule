@@ -1,5 +1,5 @@
 # UK_Res：由 UK_Res.yaml 同步，改规则请改 .yaml
-# 英国卡（VOXI / Vodafone UK）：家里和手机都走「🇬🇧 英国住宅」组（只列英国节点，默认选低风险住宅节点）。改规则请改 .yaml，再把同一条加到 UK_Res.list
+# 英国卡（VOXI / Vodafone UK）：家里和手机都走「🏡 英卡住宅」组（只列英国节点，默认选低风险住宅节点）。改规则请改 .yaml，再把同一条加到 UK_Res.list
 
 # VOXI：英国运营商官网与账户
 DOMAIN-SUFFIX,voxi.co.uk

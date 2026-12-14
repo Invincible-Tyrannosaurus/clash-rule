@@ -70,7 +70,7 @@ PHONE_EXTRA = {   # (插在家里哪个规则集后面 / 前面, Loon 名单, �
 REGION_FILTER = {'hk': 'HK香港节点', 'tw': 'TW台湾节点', 'us': 'US美国节点', 'jp': 'JP日本节点', 'kr': 'KR韩国节点', 'sg': 'SG狮城节点', 'uk': 'UK英国节点', 'th': 'TH泰国节点'}
 REGION_KEYS = {'hk': ['香港', 'HK', 'Hong'], 'tw': ['台湾', 'TW', 'Taiwan'], 'us': ['美国', 'USA', 'United States'],
                'jp': ['日本', 'JP', 'Japan'], 'kr': ['韩国', 'KR', 'Korea'], 'sg': ['狮城', '新加坡', 'SG', 'Singapore'],
-               'uk': ['英国', 'GBR', 'United Kingdom'], 'th': ['泰国', 'Thailand']}   # 12-14「🇬🇧 英国住宅」组；Line 组的筛选是泰国
+               'uk': ['英国', 'GBR', 'United Kingdom'], 'th': ['泰国', 'Thailand']}   # 12-14「🏡 英卡住宅」组；Line 组的筛选是泰国
 ICON_FALLBACK = {   # 家里图标不在 Koolson/Qure 时用的公开图标
     'AI服务': GH + 'Koolson/Qure/master/IconSet/Color/Bot.png',
     'Talkatone': GH + 'luestr/IconResource/main/App_icon/120px/Talkatone.png',

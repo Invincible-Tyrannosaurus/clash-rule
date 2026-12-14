@@ -344,8 +344,8 @@ rules:
 - GEOSITE,category-pt,🤜🏼 PT 站
 - RULE-SET,Reject,⛔ 禁止访问,no-resolve
 # 固定出口（12-14）：英国卡 / 美国卡走对应住宅节点；银行、保号卡默认直连可切换。都排在 Direct / Proxy 前面，免得被大名单接走
-- RULE-SET,UK_Res,🇬🇧 英国住宅,no-resolve
-- RULE-SET,US_Res,🇺🇸 美国住宅,no-resolve
+- RULE-SET,UK_Res,🏡 英卡住宅,no-resolve
+- RULE-SET,US_Res,🏡 美卡住宅,no-resolve
 - RULE-SET,Bank,🏦 银行,no-resolve
 - RULE-SET,KeepSim,📱 保号卡,no-resolve
 - RULE-SET,Direct_Invincible,🎯 全球直连,no-resolve

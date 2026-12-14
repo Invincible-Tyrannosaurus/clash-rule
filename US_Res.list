@@ -1,5 +1,5 @@
 # US_Res：由 US_Res.yaml 同步，改规则请改 .yaml
-# 美国卡：家里和手机都走「🇺🇸 美国住宅」组（只列美国节点，默认选低风险住宅节点）。PayPal、Talkatone 仍走各自的组。改规则请改 .yaml，再把同一条加到 US_Res.list
+# 美国卡：家里和手机都走「🏡 美卡住宅」组（只列美国节点，默认选低风险住宅节点）。PayPal、Talkatone 仍走各自的组。改规则请改 .yaml，再把同一条加到 US_Res.list
 
 # Red Pocket：美国运营商官网与账户
 DOMAIN-SUFFIX,redpocket.com
