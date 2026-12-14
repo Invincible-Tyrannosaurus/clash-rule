@@ -209,3 +209,7 @@ DOMAIN,us-east-1.aws.edge.axiom.co
 DOMAIN,impression-east.chinaliftoff.io
 # LaunchDarkly：可观测性遥测上报（精确拦截，不影响功能开关）
 DOMAIN,pub.observability.app.launchdarkly.com
+# 北京数字精准广告：广告追踪上报（证书主体实证）
+DOMAIN-SUFFIX,checktrustworthiness.com
+# Better Stack：某应用的遥测 / 日志上报端点（精确拦截，不碰其他租户）
+DOMAIN,s244070.eu-central-1a.betterstackdata.com

@@ -1,0 +1,14 @@
+# Bank：由 Bank.yaml 同步，改规则请改 .yaml
+# 银行与汇款：家里和手机都走「🏦 银行」组，默认直连，需要时可切到其他出口。改规则请改 .yaml，再把同一条加到 Bank.list
+
+# Wise：跨境转账（含旧域名 transferwise.com）
+DOMAIN-SUFFIX,wise.com
+DOMAIN-SUFFIX,transferwise.com
+# OCBC：新加坡华侨银行
+DOMAIN-SUFFIX,ocbc.com
+# iFAST Global Bank：iFAST 集团的英国数字银行
+DOMAIN-SUFFIX,ifastgb.com
+# FSM：iFAST 集团的基金与投资平台（香港机房 IP 会被拒绝访问）
+DOMAIN-SUFFIX,fsm.global
+# Remitly：跨境汇款（域名等实际使用时按连接记录补全）
+DOMAIN-SUFFIX,remitly.com

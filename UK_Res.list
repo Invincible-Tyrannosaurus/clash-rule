@@ -1,0 +1,16 @@
+# UK_Res：由 UK_Res.yaml 同步，改规则请改 .yaml
+# 英国卡（VOXI / Vodafone UK）：家里和手机都走「🇬🇧 英国住宅」组（只列英国节点，默认选低风险住宅节点）。改规则请改 .yaml，再把同一条加到 UK_Res.list
+
+# VOXI：英国运营商官网与账户
+DOMAIN-SUFFIX,voxi.co.uk
+# Vodafone UK：官网、账户与支付页
+DOMAIN-SUFFIX,vodafone.co.uk
+# Vodafone UK：后台接口（vodafone.com 是全球站，精确匹配）
+DOMAIN,entsrv-uk.vodafone.com
+# IDEMIA：Vodafone UK / VOXI 的 eSIM 写卡服务器（之前只有走英国节点才拉到完整配置包；共享平台精确匹配）
+DOMAIN,vfgb.idemia.io
+# Nuance：Vodafone UK 在线客服（共享客服平台精确匹配）
+DOMAIN,vodafoneuk.digital.nuance.com
+DOMAIN,media-uk1.digital.nuance.com
+# Vodafone UK / VOXI 的 Wi-Fi 通话网关（只认英国 IP；能否经英国节点打通待实测）
+DOMAIN-SUFFIX,mnc015.mcc234.pub.3gppnetwork.org

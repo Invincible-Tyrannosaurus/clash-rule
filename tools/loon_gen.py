@@ -67,9 +67,10 @@ PHONE_EXTRA = {   # (插在家里哪个规则集后面 / 前面, Loon 名单, �
     },
     'before': {'Apple': [(BM + 'TestFlight/TestFlight.list', '节点选择', '手机-TestFlight')]},
 }
-REGION_FILTER = {'hk': 'HK香港节点', 'tw': 'TW台湾节点', 'us': 'US美国节点', 'jp': 'JP日本节点', 'kr': 'KR韩国节点', 'sg': 'SG狮城节点'}
+REGION_FILTER = {'hk': 'HK香港节点', 'tw': 'TW台湾节点', 'us': 'US美国节点', 'jp': 'JP日本节点', 'kr': 'KR韩国节点', 'sg': 'SG狮城节点', 'uk': 'UK英国节点', 'th': 'TH泰国节点'}
 REGION_KEYS = {'hk': ['香港', 'HK', 'Hong'], 'tw': ['台湾', 'TW', 'Taiwan'], 'us': ['美国', 'USA', 'United States'],
-               'jp': ['日本', 'JP', 'Japan'], 'kr': ['韩国', 'KR', 'Korea'], 'sg': ['狮城', '新加坡', 'SG', 'Singapore']}
+               'jp': ['日本', 'JP', 'Japan'], 'kr': ['韩国', 'KR', 'Korea'], 'sg': ['狮城', '新加坡', 'SG', 'Singapore'],
+               'uk': ['英国', 'GBR', 'United Kingdom'], 'th': ['泰国', 'Thailand']}   # 12-14「🇬🇧 英国住宅」组；Line 组的筛选是泰国
 ICON_FALLBACK = {   # 家里图标不在 Koolson/Qure 时用的公开图标
     'AI服务': GH + 'Koolson/Qure/master/IconSet/Color/Bot.png',
     'Talkatone': GH + 'luestr/IconResource/main/App_icon/120px/Talkatone.png',
@@ -78,6 +79,7 @@ ICON_FALLBACK = {   # 家里图标不在 Koolson/Qure 时用的公开图标
     '亚马逊': GH + 'Koolson/Qure/master/IconSet/Color/Prime_Video.png',
 }
 ALIAS = {'手动切换': '指定节点'}
+HOME_ONLY_PROVIDERS = {'vpngate', 'free-front'}
 # 家里按 AI 工具分的组（11-18 起）：手机 / Mac 上仍合成一个「AI服务」，规则指向它，不单独生成组
 PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务'}   # 检测：11-21 家里新组，手机跟 AI
 # 家里「AI服务」的筛选里加了台湾 / 日本 / 新加坡；手机仍只用美国节点
@@ -226,6 +228,9 @@ def main():
                              capture_output=True, text=True, check=True).stdout
         cfg = yaml.safe_load(txt)
     groups = [g for g in cfg['proxy-groups'] if not g.get('hidden')]
+    # 12-14：只引家里专用节点源（VpnGate 家宽、免费前置）的组手机上没有，连同别的组里对它们的引用一起去掉
+    home_only = {g['name'] for g in groups if g.get('use') and set(g['use']) <= HOME_ONLY_PROVIDERS}
+    groups = [dict(g, proxies=[x for x in g.get('proxies') or [] if x not in home_only]) for g in groups if g['name'] not in home_only]
     priv = open(a.private, encoding='utf-8').read().split('\n')
     sections, sec = {}, None; order = []
     for l in priv:

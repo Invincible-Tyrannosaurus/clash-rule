@@ -1,0 +1,13 @@
+payload:
+  # 保号卡（官网、App、写卡）：家里和手机都走「📱 保号卡」组，默认直连；激活或写卡需要当地出口时在面板切这个组，不影响银行。Wi-Fi 通话不在这里（见 Direct 的 pub.3gppnetwork.org）。改规则请改 .yaml，再把同一条加到 KeepSim.list
+
+  # yesss!：奥地利运营商登录与自助页
+  - DOMAIN-SUFFIX,yesss.at
+  # Kontomanager：yesss! 话费与账户管理
+  - DOMAIN-SUFFIX,kontomanager.at
+  # Thales ODC：欧洲 eSIM 写卡服务器（yesss! 激活用过；共享平台精确匹配）
+  - DOMAIN,mka.prod.ondemandconnectivity.com
+  # One NZ：新西兰运营商官网、App、eSIM、登录
+  - DOMAIN-SUFFIX,one.nz
+  # DITO：菲律宾运营商官网、App、实名登记
+  - DOMAIN-SUFFIX,dito.ph

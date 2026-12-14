@@ -154,8 +154,6 @@ payload:
   - DOMAIN-SUFFIX,backgroundchecks.org
   # Skinny（新西兰运营商）
   - DOMAIN-SUFFIX,skinny.co.nz
-  # One NZ（新西兰运营商，原 Vodafone NZ：官网、App、eSIM、登录）
-  - DOMAIN-SUFFIX,one.nz
   # One NZ App 里的网络测速 SDK（umlaut）
   - DOMAIN-SUFFIX,crowd-umlaut.com
   # 贵金属在线交易平台
@@ -172,8 +170,6 @@ payload:
   - DOMAIN-SUFFIX,saily.com
   # Nord 系 CDN（Saily App 用）
   - DOMAIN-SUFFIX,nordcdn.com
-  # Wise 跨境转账
-  - DOMAIN-SUFFIX,wise.com
 
 ## > 成人内容
 
@@ -206,8 +202,6 @@ payload:
   - DOMAIN-SUFFIX,huawei8.live
   # Recombee：MissAV 推荐接口（共享 SaaS 精确匹配）
   - DOMAIN,client-rapi-missav.recombee.com
-  # VOXI：英国运营商官网
-  - DOMAIN-SUFFIX,voxi.co.uk
   # Shifter：海外代理服务
   - DOMAIN-SUFFIX,shifter.io
   # GoCertify：第三方认证静态资源（精确匹配）
@@ -248,3 +242,11 @@ payload:
   # Surrit：MissAV 视频流分片 CDN（精确匹配节点域，不扩后缀）
   - DOMAIN,c.surrit.com
   - DOMAIN,d.surrit.com
+  # Orca：多 Agent 开发环境工具（直连慢 10 倍）
+  - DOMAIN-SUFFIX,orca.dev
+  # Croli：Agent 启动工具（直连慢 9 倍）
+  - DOMAIN-SUFFIX,croli.net
+  # Superbot：AI Agent 桌面工具
+  - DOMAIN-SUFFIX,superbot.gg
+  # Lorem Picsum：开源占位图服务（含 fastly.picsum.photos，直连慢 9 倍）
+  - DOMAIN-SUFFIX,picsum.photos
