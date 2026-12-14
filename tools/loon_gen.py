@@ -40,16 +40,17 @@ SPECIAL = {
     'DMCA_Sensitive': [GH + 'LM-Firefly/Rules/master/Special/DMCA-Sensitive.list'],
     'ProxyGFWlist': [GH + 'ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list'],
     # 11-19 家里把 Proxy_Blackmatrix / PROXY_LM / ProxyGFWlist 合成 MetaCubeX geolocation-!cn（mrs 二进制，Loon 用不了）；
-    # 手机仍用原来这几份文本名单，顺序不变
-    'GeoNonCN': [BM + 'Proxy/Proxy.list', BM + 'Proxy/Proxy_Domain.list', GH + 'LM-Firefly/Rules/master/PROXY.list',
+    # 12-14 手机安全瘦身：去掉重复冗余的 PROXY_LM，保留 Proxy_Blackmatrix + ProxyGFWlist
+    'GeoNonCN': [BM + 'Proxy/Proxy.list', BM + 'Proxy/Proxy_Domain.list',
                  GH + 'ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list'],
 }
 # 一个家里规则集对应多份手机名单时各自的标签（Loon 标签要唯一）
-TAGS = {'GeoNonCN': ['Proxy_Blackmatrix', 'Proxy_Blackmatrix-域名', 'PROXY_LM', 'ProxyGFWlist']}
+TAGS = {'GeoNonCN': ['Proxy_Blackmatrix', 'Proxy_Blackmatrix-域名', 'ProxyGFWlist']}
 SKIP = {   # 家里有、手机不引用的规则集，及原因
     'PT_IP': '只有纯 IP 段没有 Loon 格式；手机不跑 PT，PT 域名名单照样直连',
     'Custom_Port_Direct': '作者只出 Clash 格式；手机不做「非标端口直连」，兜底统一走漏网之鱼',
     'Encrypted_DNS_Classical': '会拦掉手机 Loon 自己用的 alidns.com / doh.pub / 223.5.5.5；手机 DNS 由 Loon 统一处理，App 自带 HTTPDNS 由插件屏蔽',
+    'SpeedTest_LM': '12-14 手机瘦身去掉冗余测速名单；测速走节点选择或手动切',
 }
 GEOSITE_NOTE = {   # 家里的 GEOSITE 规则在手机上由谁兜住
     'category-public-tracker': 'PT / PrivateTracker 名单', 'category-pt': 'PT / PrivateTracker 名单',
@@ -62,8 +63,8 @@ PHONE_EXTRA = {   # (插在家里哪个规则集后面 / 前面, Loon 名单, �
         'Direct_Invincible': [(BM + 'WeChat/WeChat.list', '全球直连', '手机-微信'), (BM + 'Tencent/Tencent.list', '全球直连', '手机-腾讯'),
                               (BM + 'Tencent/Tencent_Domain.list', '全球直连', '手机-腾讯-域名')],
         'Proxy_Invincible': [(ME + 'Crypto.list', '节点选择', '手机-Crypto')],
-        # 11-19 家里去掉了 ChinaMax（国内域名在 MosDNS 那一步就直连，几乎到不了 mihomo）；手机没有 MosDNS，照旧要它
-        'GeoNonCN': [(BM + 'ChinaMax/ChinaMax_No_IPv6.list', '全球直连', 'ChinaMax'), (BM + 'ChinaMax/ChinaMax_Domain.list', '全球直连', 'ChinaMax-域名')],
+        # 11-19 家里去掉了 ChinaMax（国内域名在 MosDNS 步就直连）；12-14 手机瘦身：保留 ChinaMax_Domain 域名库防误伤国内 App，去掉冗余 ChinaMax_No_IPv6（IP 有末尾 GEOIP,cn 兜底）
+        'GeoNonCN': [(BM + 'ChinaMax/ChinaMax_Domain.list', '全球直连', 'ChinaMax-域名')],
     },
     'before': {'Apple': [(BM + 'TestFlight/TestFlight.list', '节点选择', '手机-TestFlight')]},
 }
@@ -73,6 +74,9 @@ REGION_KEYS = {'hk': ['香港', 'HK', 'Hong'], 'tw': ['台湾', 'TW', 'Taiwan'],
                'uk': ['英国', 'GBR', 'United Kingdom'], 'th': ['泰国', 'Thailand']}   # 12-14「🏡 英卡住宅」组；Line 组的筛选是泰国
 ICON_FALLBACK = {   # 家里图标不在 Koolson/Qure 时用的公开图标
     'AI服务': GH + 'Koolson/Qure/master/IconSet/Color/Bot.png',
+    '谷歌服务': GH + 'Koolson/Qure/master/IconSet/Color/Google_Search.png',
+    'Adobe': GH + 'lige47/QuanX-icon-rule/main/icon/04ProxySoft/Adobe.png',
+    '回家网络': GH + 'Koolson/Qure/master/IconSet/Color/Domestic.png',
     'Talkatone': GH + 'luestr/IconResource/main/App_icon/120px/Talkatone.png',
     '甲骨文云': GH + 'Koolson/Qure/master/IconSet/Color/Server.png',
     '小米服务': GH + 'luestr/IconResource/main/App_icon/120px/MiHome.png',
@@ -82,8 +86,15 @@ ALIAS = {'手动切换': '指定节点'}
 HOME_ONLY_PROVIDERS = {'vpngate', 'free-front'}
 # 家里按 AI 工具分的组（11-18 起）：手机 / Mac 上仍合成一个「AI服务」，规则指向它，不单独生成组
 PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务'}   # 检测：11-21 家里新组，手机跟 AI
-# 家里「AI服务」的筛选里加了台湾 / 日本 / 新加坡；手机仍只用美国节点
-PHONE_FILTER = {'AI服务': 'US美国节点'}
+# 12-14：手机上把 AT&T 纯净住宅（US住宅节点）排在 AI / 美卡住宅 / Paypal / Talkatone 首位（保持 select 手动固定不乱跳 IP），且 AI服务保留切台/日/新
+PHONE_GROUP_FILTERS = {
+    'AI服务': ['US住宅节点', 'US美国节点', 'TW台湾节点', 'JP日本节点', 'SG狮城节点'],
+    '美卡住宅': ['US住宅节点', 'US美国节点'],
+    'Paypal': ['US住宅节点', 'US美国节点'],
+    'Talkatone': ['US住宅节点', 'US美国节点'],
+}
+PRIVATE_RULES_START = '# >>> PRIVATE-RULES-START'
+PRIVATE_RULES_END = '# <<< PRIVATE-RULES-END'
 # 私有部分（旧手机配置）插件里的旧组名 → 新组名
 OLDMAP = {'Bilibili': '哔哩哔哩', 'YouTube': '油管', 'Netflix': '奈飞', 'Tencent': '全球直连', 'ChatGPT': 'AI服务', 'PayPal': 'Paypal', 'Speed Test': 'Speedtest', '手动选择': '指定节点'}
 
@@ -153,18 +164,26 @@ def members(g):
     return out
 
 
-def groups_to_loon(groups, filters):
+def groups_to_loon(groups, filters, manual_proxies=()):
     out = []
+    if 'Tailscale' in manual_proxies:
+        ic_home = ICON_FALLBACK.get('回家网络', '')
+        tail_home = f',img-url = {ic_home}' if ic_home else ''
+        out.append(f'回家网络 = select,Tailscale,DIRECT{tail_home}')
     for g in groups:
         name = clean(g['name']); t = g['type']; ic = icon(g, name)
         if name in PHONE_MERGE:
             continue
         tail = f',img-url = {ic}' if ic else ''
-        if g.get('use'):
+        if name in PHONE_GROUP_FILTERS:
+            fs = PHONE_GROUP_FILTERS[name]
+            for f in fs:
+                if f not in filters:
+                    raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
+            out.append(f'{name} = select,' + ','.join(fs) + tail)
+        elif g.get('use'):
             code = region_of(g['name']) if t in ('smart', 'url-test', 'fallback', 'load-balance') else region_of(str(g.get('filter', '')))
-            if name in PHONE_FILTER:
-                f = PHONE_FILTER[name]
-            elif name == '指定节点':
+            if name == '指定节点':
                 f = '所有节点'
             elif name == '冷门地区':
                 f = 'LM冷门地区'
@@ -175,9 +194,12 @@ def groups_to_loon(groups, filters):
             if f not in filters:
                 raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
             if t in ('smart', 'url-test', 'fallback', 'load-balance'):
-                out.append(f'{name} = url-test,{f},url = http://www.gstatic.com/generate_204,interval = 600,tolerance = 50{tail}')
+                out.append(f'{name} = url-test,{f},url = https://www.gstatic.com/generate_204,interval = 600,tolerance = 50{tail}')
             else:
-                out.append(f'{name} = select,{f}{tail}')
+                # 混合组（如 Line 同时有 proxies 地区组和 use 地区筛选）保留原有 proxies，避免订阅无该地区节点时变 0 节点空组
+                mems = members(g)
+                items = mems + ([f] if f not in mems else [])
+                out.append(f'{name} = select,' + ','.join(items) + tail)
         else:
             out.append(f'{name} = select,' + ','.join(members(g)) + tail)
     return out
@@ -214,6 +236,25 @@ def rules_to_loon(rules, providers, home_groups):
     return local, remote, notes
 
 
+def extract_private_rules(rule_lines):
+    """提取私有配置 [Rule] 中的保护块（PRIVATE-RULES-START..END），重新生成时永久保留在最前面。"""
+    out, inside = [], False
+    for l in rule_lines:
+        s = l.strip()
+        if s == PRIVATE_RULES_START:
+            inside = True
+            out.append(l)
+            continue
+        if s == PRIVATE_RULES_END:
+            if inside:
+                out.append(l)
+            inside = False
+            continue
+        if inside:
+            out.append(l)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--private', required=True); ap.add_argument('--out', required=True)
@@ -223,7 +264,10 @@ def main():
     if a.groups:
         cfg = yaml.safe_load(open(a.groups, encoding='utf-8'))
     else:
-        txt = subprocess.run(['ssh', '-i', '/root/.ssh/id_pve', '-o', 'BatchMode=yes', 'root@192.168.3.1',
+        key = os.path.expanduser('~/.ssh/id_pve')
+        if not os.path.exists(key):
+            key = '/root/.ssh/id_pve'
+        txt = subprocess.run(['ssh', '-i', key, '-o', 'BatchMode=yes', 'root@192.168.3.1',
                               "python3 -c \"import yaml,sys; y=yaml.safe_load(open('/etc/mihomo/config.yaml')); yaml.safe_dump({'proxy-groups': y['proxy-groups']}, sys.stdout, allow_unicode=True)\""],
                              capture_output=True, text=True, check=True).stdout
         cfg = yaml.safe_load(txt)
@@ -239,12 +283,15 @@ def main():
         if sec:
             sections[sec].append(l)
     filters = {l.split('=')[0].strip() for l in sections.get('[Remote Filter]', []) if '=' in l and not l.strip().startswith('#')}
-    g_lines = groups_to_loon(groups, filters)
+    manual_proxies = {l.split('=')[0].strip() for l in sections.get('[Proxy]', []) if '=' in l and not l.strip().startswith('#')}
+    priv_rules = extract_private_rules(sections.get('[Rule]', []))
+    g_lines = groups_to_loon(groups, filters, manual_proxies)
     local, remote, notes = rules_to_loon(home['rules'], home['rule-providers'], groups)
     # 手机上没有任何规则 / 组 / 插件用到的组不生成（如「非标端口」：手机不做端口分流）
     plug = '\n'.join(sections.get('[Plugin]', []))
+    all_local_rules = [l for l in (priv_rules + local) if l.strip() and not l.strip().startswith('#')]
     while True:
-        refs = {pol for _, pol, _ in remote} | {l.rsplit(',', 2)[-2] if l.endswith('no-resolve') else l.rsplit(',', 1)[-1] for l in local}
+        refs = {pol for _, pol, _ in remote} | {l.rsplit(',', 2)[-2] if l.endswith('no-resolve') else l.rsplit(',', 1)[-1] for l in all_local_rules}
         for gl in g_lines:
             refs |= set(gl.split('=', 1)[1].split(',img-url')[0].split(',')[1:])
         refs |= {'节点选择', '漏网之鱼'} | {OLDMAP.get(x.strip(), x.strip()) for x in re.findall(r'policy=([^,\n]+)', plug)}
@@ -254,13 +301,16 @@ def main():
         for gl in drop:
             notes.append(f'手机上没人用，不生成组：{gl.split(" = ")[0]}')
         g_lines = [gl for gl in g_lines if gl not in drop]
-    names = {gl.split(' = ')[0] for gl in g_lines} | {'DIRECT', 'REJECT'}
+    names = {gl.split(' = ')[0] for gl in g_lines} | manual_proxies | {'DIRECT', 'REJECT'}
     for _, pol, tag in remote:
         assert pol in names, f'{tag} 的策略 {pol} 不存在'
+    for rl in all_local_rules:
+        pol = rl.rsplit(',', 2)[-2] if rl.endswith('no-resolve') else rl.rsplit(',', 1)[-1]
+        assert pol in names, f'本地规则 {rl} 的策略 {pol} 不存在'
     stamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     gen = {
         '[Proxy Group]': [f'# 由 clash-rule tools/loon_gen.py 按家里 VM101 策略组生成（{stamp}），不要在手机上改组结构，改家里再重新生成'] + g_lines + [''],
-        '[Rule]': [f'# 由 loon_gen.py 生成（{stamp}）：家里 Mihomo.yaml 的行内规则 + 手机专用；IP 规则一律 no-resolve'] + local + [''],
+        '[Rule]': priv_rules + ([f'# 由 loon_gen.py 生成（{stamp}）：家里 Mihomo.yaml 的行内规则 + 手机专用；IP 规则一律 no-resolve'] + local + ['']),
         '[Remote Rule]': [f'# 由 loon_gen.py 生成（{stamp}）：顺序与家里 Mihomo.yaml 一致；「手机-」开头的是手机专用'] +
                          [f'{u}, policy={pol}, tag={tag}, enabled=true' for u, pol, tag in remote] + [''],
     }

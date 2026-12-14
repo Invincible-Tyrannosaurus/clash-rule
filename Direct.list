@@ -12,6 +12,8 @@ DOMAIN-SUFFIX,controlplane.tailscale.com
 DOMAIN-SUFFIX,log.tailscale.com
 # Tailscale 安装包
 DOMAIN-SUFFIX,pkgs.tailscale.com
+# Tailscale 中继服务器（仅手机 Loon：补齐 Direct.yaml 的 DOMAIN-REGEX，官网 tailscale.com 仍走代理）
+DOMAIN-WILDCARD,derp*.tailscale.com
 # Tailscale（组网）
 DOMAIN-SUFFIX,tailscale.io
 # Tailscale（组网，MagicDNS 域名）
