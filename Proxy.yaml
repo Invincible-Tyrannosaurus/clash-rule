@@ -222,8 +222,29 @@ payload:
   - DOMAIN,clientstream.launchdarkly.com
   # Corporate Tools：美国公司注册与在线客服（统一代理出口）
   - DOMAIN-SUFFIX,corporatetools.com
-  # OpenBot：多 Agent 工作台主站与 API（避开 signal-us 推送域）
+  # OpenBot：多 Agent 工作台主站与 API
   - DOMAIN,openbot.run
   - DOMAIN,api.openbot.run
   # RunPod：云 GPU 算力实例代理端口（仅匹配随机 Pod ID 与端口，手机端不支持正则故 .list 省略）
   - DOMAIN-REGEX,^[a-z0-9]{10,20}-\d{2,5}\.proxy\.runpod\.net$
+  # Models.dev：开源 AI 模型参数元数据目录（走代理更快，不占 AI 组）
+  - DOMAIN-SUFFIX,models.dev
+  # GoCertify：第三方认证入口（直连超时，共享 SaaS 精确匹配）
+  - DOMAIN,secure.gocertify.me
+  # Luma：海外活动报名平台
+  - DOMAIN-SUFFIX,luma.com
+  # Northwest Registered Agent：美国公司注册代理（与 Corporate Tools 统一代理出口）
+  - DOMAIN-SUFFIX,northwestregisteredagent.com
+  # UNED：西班牙国立远程教育大学应用（直连超时，精确匹配）
+  - DOMAIN,app.uned.es
+  # PixAI：海外 AI 绘图社区（直连 TLS 重置，非纯对话归常规代理）
+  - DOMAIN-SUFFIX,pixai.art
+  # CatAI：海外角色卡与媒体资源站
+  - DOMAIN-SUFFIX,catai.wiki
+  # AI风月：海外内容站点（直连 TLS 重置）
+  - DOMAIN-SUFFIX,aiporn.tw
+  # OpenBot：桌面端远程协同信令长连接（与主站和 API 统一代理出口）
+  - DOMAIN,signal-us.openbot.run
+  # Surrit：MissAV 视频流分片 CDN（精确匹配节点域，不扩后缀）
+  - DOMAIN,c.surrit.com
+  - DOMAIN,d.surrit.com

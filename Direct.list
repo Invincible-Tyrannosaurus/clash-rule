@@ -309,3 +309,15 @@ DOMAIN-SUFFIX,yesss.at
 DOMAIN-SUFFIX,open-meteo.com
 # Timor Tech：中国法定节假日查询接口（精确匹配根域）
 DOMAIN,timor.tech
+# Kontomanager：奥地利 yesss! 话费与账户管理（与 yesss.at 同走直连）
+DOMAIN-SUFFIX,kontomanager.at
+# OCBC：新加坡华侨银行（直连保号，避开共享代理风控）
+DOMAIN-SUFFIX,ocbc.com
+# Nikon：尼康官方支持与固件站
+DOMAIN-SUFFIX,nikonimgsupport.com
+# SideStore：iOS 开源侧载工具官网
+DOMAIN-SUFFIX,sidestore.io
+# GH-Proxy：GitHub 国内加速下载镜像（直连省代理流量）
+DOMAIN-SUFFIX,gh-proxy.com
+# Thales ODC：欧洲 eSIM SM-DP+ 写卡服务器（共享平台精确匹配，家宽直连避风控）
+DOMAIN,mka.prod.ondemandconnectivity.com

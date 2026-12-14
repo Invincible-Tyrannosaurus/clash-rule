@@ -384,3 +384,5 @@ payload:
   - DOMAIN,hatch.club
   - DOMAIN,hatch.ecto1.ai
   - DOMAIN,production.museai.com
+  # Manus：LiveKit 实时会话通道（共享平台仅匹配 manus-prod 前缀，手机端不支持正则故 .list 省略）
+  - DOMAIN-REGEX,^manus-prod-[a-z0-9]+\.[a-z0-9-]+\.production\.livekit\.cloud$

@@ -205,3 +205,7 @@ DOMAIN,ingest.t3.codes
 
 # T3 Code：Relay 链路追踪上报（Axiom）
 DOMAIN,us-east-1.aws.edge.axiom.co
+# Liftoff：移动广告曝光追踪上报（精确拦截）
+DOMAIN,impression-east.chinaliftoff.io
+# LaunchDarkly：可观测性遥测上报（精确拦截，不影响功能开关）
+DOMAIN,pub.observability.app.launchdarkly.com

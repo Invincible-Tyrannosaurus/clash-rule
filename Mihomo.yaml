@@ -347,6 +347,8 @@ rules:
 - RULE-SET,Adobe,🎨 Adobe,no-resolve
 - RULE-SET,Line,🗯️ Line,no-resolve
 - RULE-SET,Notion,📦 Notion,no-resolve
+# Braintree 支付接口（补齐外部 PayPal 规则集漏掉的 braintree-api.com，与 PayPal 账号出口保持一致）
+- DOMAIN,payments.braintree-api.com,💵 Paypal
 - RULE-SET,PayPal,💵 Paypal,no-resolve
 - RULE-SET,Google,🔍 谷歌服务,no-resolve
 - RULE-SET,Apple,🍎 苹果服务,no-resolve
