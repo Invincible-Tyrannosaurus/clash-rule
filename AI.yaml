@@ -380,11 +380,6 @@ payload:
   - DOMAIN-SUFFIX,usemagpie.ai
   # GG 公益站：Gemini CLI 中转服务
   - DOMAIN-SUFFIX,ggchan.dev
-  # OpenBot：多 Agent 工作台主站与 API（避开 signal-us 推送域）
-  - DOMAIN,openbot.run
-  - DOMAIN,api.openbot.run
-  # RunPod：云 GPU 算力实例代理端口（仅匹配随机 Pod ID 与端口，手机端不支持正则故 .list 省略）
-  - DOMAIN-REGEX,^[a-z0-9]{10,20}-\d{2,5}\.proxy\.runpod\.net$
   # Muse（Meta）：Chrome 扩展与服务域（精确匹配，避免误伤外部 museai.com / ecto1.ai）
   - DOMAIN,hatch.club
   - DOMAIN,hatch.ecto1.ai

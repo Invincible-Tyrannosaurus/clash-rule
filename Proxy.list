@@ -215,11 +215,14 @@ DOMAIN-SUFFIX,shifter.io
 DOMAIN,assets.gocertify.me
 # Parallels：官网与大文件下载
 DOMAIN-SUFFIX,parallels.com
-# Better Stack：直连超时，走代理恢复正常
-DOMAIN-SUFFIX,betterstack.net
+# Better Stack：监控与状态页服务（共享 SaaS 精确匹配，直连超时走代理恢复）
+DOMAIN,betterstack.net
 # Red Bull Mobile：美国 eSIM 官网与服务
 DOMAIN,esim.redbullmobile.us
 # LaunchDarkly：客户端功能开关实时配置流（共享 SaaS 精确匹配）
 DOMAIN,clientstream.launchdarkly.com
 # Corporate Tools：美国公司注册与在线客服（统一代理出口）
 DOMAIN-SUFFIX,corporatetools.com
+# OpenBot：多 Agent 工作台主站与 API（避开 signal-us 推送域）
+DOMAIN,openbot.run
+DOMAIN,api.openbot.run

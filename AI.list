@@ -460,9 +460,6 @@ DOMAIN,challenges.cloudflare.com
 DOMAIN-SUFFIX,usemagpie.ai
 # GG 公益站：Gemini CLI 中转服务
 DOMAIN-SUFFIX,ggchan.dev
-# OpenBot：多 Agent 工作台主站与 API（避开 signal-us 推送域）
-DOMAIN,openbot.run
-DOMAIN,api.openbot.run
 # Muse（Meta）：Chrome 扩展与服务域（精确匹配，避免误伤外部 museai.com / ecto1.ai）
 DOMAIN,hatch.club
 DOMAIN,hatch.ecto1.ai
