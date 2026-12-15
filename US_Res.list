@@ -6,3 +6,5 @@ DOMAIN-SUFFIX,redpocket.com
 # Red Pocket eSIM 写卡服务器（据官方手动激活说明；共享平台精确匹配）：走 AT&T 网络用 IDEMIA，走 T-Mobile 网络用 G+D
 DOMAIN,rsp-4002.idemia.io
 DOMAIN,cust-005-v4-prod-atl2.gdsb.net
+# AT&T Wi-Fi 通话 / E911 开通校验（Red Pocket 走 AT&T 网络时用）
+DOMAIN,sentitlement2.mobile.att.net
