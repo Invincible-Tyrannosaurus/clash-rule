@@ -12,8 +12,9 @@ DOMAIN,vfgb.idemia.io
 # Nuance：Vodafone UK 在线客服（共享客服平台精确匹配）
 DOMAIN,vodafoneuk.digital.nuance.com
 DOMAIN,media-uk1.digital.nuance.com
-# Vodafone UK / VOXI 的 Wi-Fi 通话网关（只认英国 IP；能否经英国节点打通待实测）
+# Vodafone UK / VOXI 的 Wi-Fi 通话网关（只认英国 IP；纯 IP 固定走 88.82.11.221 避免远端节点二次解析把 500/4500 拆到不同服务器）
 DOMAIN-SUFFIX,mnc015.mcc234.pub.3gppnetwork.org
+IP-CIDR,88.82.11.221/32,no-resolve
 # Vesta：Vodafone UK / VOXI 付款页的反欺诈采集（付款后同分钟触发；共享平台精确匹配，须和付款页同出口）
 DOMAIN,dcv7.service.vesta.io
 # Vodafone 集团接口（打开 VOXI 页面时请求；vodafone.com 是全球站，精确匹配）
