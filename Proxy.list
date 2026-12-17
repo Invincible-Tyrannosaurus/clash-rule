@@ -213,8 +213,6 @@ DOMAIN,betterstack.net
 DOMAIN,esim.redbullmobile.us
 # LaunchDarkly：客户端功能开关实时配置流（共享 SaaS 精确匹配）
 DOMAIN,clientstream.launchdarkly.com
-# Corporate Tools：美国公司注册与在线客服（统一代理出口）
-DOMAIN-SUFFIX,corporatetools.com
 # OpenBot：多 Agent 工作台主站与 API
 DOMAIN,openbot.run
 DOMAIN,api.openbot.run
@@ -224,8 +222,6 @@ DOMAIN-SUFFIX,models.dev
 DOMAIN,secure.gocertify.me
 # Luma：海外活动报名平台
 DOMAIN-SUFFIX,luma.com
-# Northwest Registered Agent：美国公司注册代理（与 Corporate Tools 统一代理出口）
-DOMAIN-SUFFIX,northwestregisteredagent.com
 # UNED：西班牙国立远程教育大学应用（直连超时，精确匹配）
 DOMAIN,app.uned.es
 # PixAI：海外 AI 绘图社区（直连 TLS 重置，非纯对话归常规代理）

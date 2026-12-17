@@ -8,3 +8,7 @@ DOMAIN,rsp-4002.idemia.io
 DOMAIN,cust-005-v4-prod-atl2.gdsb.net
 # AT&T Wi-Fi 通话 / E911 开通校验（Red Pocket 走 AT&T 网络时用）
 DOMAIN,sentitlement2.mobile.att.net
+# Northwest Registered Agent / Corporate Tools：美国公司注册代理、在线客服及同证书支付令牌/客户门户（从 Proxy 迁入美国低风险住宅出口）
+DOMAIN-SUFFIX,northwestregisteredagent.com
+DOMAIN-SUFFIX,corporatetools.com
+DOMAIN-SUFFIX,onlineaccount.net
