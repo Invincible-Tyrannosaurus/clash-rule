@@ -348,6 +348,8 @@ rules:
 - RULE-SET,US_Res,🏡 美卡住宅,no-resolve
 - RULE-SET,Bank,🏦 银行,no-resolve
 - RULE-SET,KeepSim,📱 保号卡,no-resolve
+# HA 推送中转网关（Fastly/Firebase）：直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙
+- DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
 - RULE-SET,Direct_Invincible,🎯 全球直连,no-resolve
 - RULE-SET,Oracle,☁️ 甲骨文云,no-resolve
 - RULE-SET,Lan,🎯 全球直连,no-resolve
