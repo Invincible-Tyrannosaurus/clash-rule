@@ -464,3 +464,5 @@ DOMAIN-SUFFIX,ggchan.dev
 DOMAIN,hatch.club
 DOMAIN,hatch.ecto1.ai
 DOMAIN,production.museai.com
+# Today AI：上游 GeoSite:cn 误判为国内导致直连报地区不支持
+DOMAIN-SUFFIX,today.ai
