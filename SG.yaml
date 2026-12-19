@@ -1,0 +1,8 @@
+payload:
+  # 固定走「🇸🇬 狮城节点」的远程名单（东南亚/菲律宾等近新加坡入口的 App 与接口）。改规则请改 .yaml，再把同一条加到 SG.list
+
+  # 菲律宾 Smart 运营商官网与 App（直连绕德国、香港绕美东断连；走狮城命中新加坡入口 sgp1）
+  - DOMAIN-SUFFIX,smart.com.ph
+  # Maya / PayMaya（Smart App 内嵌支付与账户接口，直连超时）
+  - DOMAIN-SUFFIX,maya.ph
+  - DOMAIN-SUFFIX,paymaya.com

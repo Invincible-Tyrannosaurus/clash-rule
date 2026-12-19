@@ -41,6 +41,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/KeepSim.yaml
     path: ./rule_provider/KeepSim.yaml
     interval: 86400
+  SG:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/SG.yaml
+    path: ./rule_provider/SG.yaml
+    interval: 86400
   Direct_Invincible:
     type: http
     behavior: classical
@@ -350,10 +356,8 @@ rules:
 - RULE-SET,KeepSim,📱 保号卡,no-resolve
 # HA 推送中转网关（Fastly/Firebase）：直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙
 - DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
-# 菲律宾 Smart App 及内嵌 Maya 接口：直连绕德国且 Maya 超时，香港节点绕美东频繁断连；改走狮城就近命中新加坡入口
-- DOMAIN-SUFFIX,smart.com.ph,🇸🇬 狮城节点
-- DOMAIN-SUFFIX,maya.ph,🇸🇬 狮城节点
-- DOMAIN-SUFFIX,paymaya.com,🇸🇬 狮城节点
+# 固定走狮城节点（东南亚/菲律宾等近新加坡入口的 App 与接口，远程名单 SG.yaml / SG.list）
+- RULE-SET,SG,🇸🇬 狮城节点,no-resolve
 - RULE-SET,Direct_Invincible,🎯 全球直连,no-resolve
 - RULE-SET,Oracle,☁️ 甲骨文云,no-resolve
 - RULE-SET,Lan,🎯 全球直连,no-resolve
