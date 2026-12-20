@@ -47,6 +47,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/SG.yaml
     path: ./rule_provider/SG.yaml
     interval: 86400
+  KR:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/KR.yaml
+    path: ./rule_provider/KR.yaml
+    interval: 86400
   Direct_Invincible:
     type: http
     behavior: classical
@@ -358,6 +364,8 @@ rules:
 - DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
 # 固定走狮城节点（东南亚/菲律宾等近新加坡入口的 App 与接口，远程名单 SG.yaml / SG.list）
 - RULE-SET,SG,🇸🇬 狮城节点,no-resolve
+# 固定走韩国节点（韩国本地服务，避免被非标端口拆回直连，远程名单 KR.yaml / KR.list）
+- RULE-SET,KR,🇰🇷 韩国节点,no-resolve
 - RULE-SET,Direct_Invincible,🎯 全球直连,no-resolve
 - RULE-SET,Oracle,☁️ 甲骨文云,no-resolve
 - RULE-SET,Lan,🎯 全球直连,no-resolve
