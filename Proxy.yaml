@@ -122,8 +122,6 @@ payload:
 
 ## > 论坛与资讯
 
-  # 私人 PT 种子站（飞天拉面神教）
-  - DOMAIN-SUFFIX,nextpt.net
   # 南+ South Plus（ACG 同人资源论坛）
   - DOMAIN-SUFFIX,bbs.north-plus.net
   # 中国数字时代
@@ -244,3 +242,8 @@ payload:
   - DOMAIN-SUFFIX,superbot.gg
   # Lorem Picsum：开源占位图服务（含 fastly.picsum.photos，直连慢 9 倍）
   - DOMAIN-SUFFIX,picsum.photos
+  # Google 更新与下载接口（截在上游 Direct_Blackmatrix 前，直连高频超时）
+  - DOMAIN,update.googleapis.com
+  - DOMAIN,dl.google.com
+  # jsDelivr 开源静态资源 CDN（截在上游 Direct_Blackmatrix 前，直连频繁断连）
+  - DOMAIN,cdn.jsdelivr.net

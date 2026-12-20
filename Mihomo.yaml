@@ -41,6 +41,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/KeepSim.yaml
     path: ./rule_provider/KeepSim.yaml
     interval: 86400
+  Maya:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/Maya.yaml
+    path: ./rule_provider/Maya.yaml
+    interval: 86400
   SG:
     type: http
     behavior: classical
@@ -360,8 +366,11 @@ rules:
 - RULE-SET,US_Res,🏡 美卡住宅,no-resolve
 - RULE-SET,Bank,🏦 银行,no-resolve
 - RULE-SET,KeepSim,📱 保号卡,no-resolve
-# HA 推送中转网关（Fastly/Firebase）：直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙
+# HA 推送中转与在线检测（直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙）
 - DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
+- DOMAIN,checkonline.home-assistant.io,✈️ 节点选择
+# Maya / PayMaya（菲律宾数字银行与支付账户，直连超时，家里固定走干净家宽出口，远程名单 Maya.yaml / Maya.list）
+- RULE-SET,Maya,🏠 日韩家宽,no-resolve
 # 固定走狮城节点（东南亚/菲律宾等近新加坡入口的 App 与接口，远程名单 SG.yaml / SG.list）
 - RULE-SET,SG,🇸🇬 狮城节点,no-resolve
 # 固定走韩国节点（韩国本地服务，避免被非标端口拆回直连，远程名单 KR.yaml / KR.list）
@@ -373,7 +382,6 @@ rules:
 - RULE-SET,Proxy_Invincible,✈️ 节点选择,no-resolve
 - RULE-SET,Custom_Proxy_Classical,✈️ 节点选择,no-resolve
 - RULE-SET,Direct_Blackmatrix,🎯 全球直连,no-resolve
-- GEOSITE,google-cn,🎯 全球直连
 - GEOSITE,category-games@cn,🎯 全球直连
 - RULE-SET,Steam_CDN_Classical,🎯 全球直连,no-resolve
 - GEOSITE,category-game-platforms-download,🎯 全球直连

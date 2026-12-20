@@ -83,9 +83,9 @@ ICON_FALLBACK = {   # 家里图标不在 Koolson/Qure 时用的公开图标
     '亚马逊': GH + 'Koolson/Qure/master/IconSet/Color/Prime_Video.png',
 }
 ALIAS = {'手动切换': '指定节点'}
-HOME_ONLY_PROVIDERS = {'vpngate', 'free-front'}
-# 家里按 AI 工具分的组（11-18 起）：手机 / Mac 上仍合成一个「AI服务」，规则指向它，不单独生成组
-PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务'}   # 检测：11-21 家里新组，手机跟 AI
+HOME_ONLY_PROVIDERS = {'vpngate', 'free-front', 'ur-resi'}
+# 家里按 AI 工具分的组（11-18 起）：手机 / Mac 上仍合成一个「AI服务」，规则指向它，不单独生成组；日韩家宽为家里 VpnGate 专有组，手机/Mac 映射狮城节点
+PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务', '日韩家宽': '狮城节点'}   # 检测：11-21 家里新组，手机跟 AI
 # 12-14：手机上把 AT&T 纯净住宅（US住宅节点）排在 AI / 美卡住宅 / Paypal / Talkatone 首位（保持 select 手动固定不乱跳 IP），且 AI服务保留切台/日/新
 PHONE_GROUP_FILTERS = {
     'AI服务': ['US住宅节点', 'US美国节点', 'TW台湾节点', 'JP日本节点', 'SG狮城节点'],

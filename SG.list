@@ -3,6 +3,3 @@
 
 # 菲律宾 Smart 运营商官网与 App（直连绕德国、香港绕美东断连；走狮城命中新加坡入口 sgp1）
 DOMAIN-SUFFIX,smart.com.ph
-# Maya / PayMaya（Smart App 内嵌支付与账户接口，直连超时）
-DOMAIN-SUFFIX,maya.ph
-DOMAIN-SUFFIX,paymaya.com

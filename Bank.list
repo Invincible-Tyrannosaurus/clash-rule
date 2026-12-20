@@ -24,3 +24,5 @@ DOMAIN,eu01.zimperium.com
 DOMAIN,eu01-cdn.zimperium.com
 # Remitly 后端接口与媒体域
 DOMAIN-SUFFIX,remitly.io
+# TransferGo：跨境汇款平台（与 Wise / Remitly 同归银行组）
+DOMAIN-SUFFIX,transfergo.com

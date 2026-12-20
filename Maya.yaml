@@ -1,0 +1,12 @@
+payload:
+  # Maya / PayMaya（菲律宾数字银行与支付账户）：直连超时，家里固定走「🏠 日韩家宽」（干净家宽出口），手机映射到「狮城节点」。改规则请改 .yaml，再把同一条加到 Maya.list
+
+  # Maya 主域名与银行接口
+  - DOMAIN-SUFFIX,maya.ph
+  - DOMAIN-SUFFIX,mayabank.ph
+  # PayMaya 账户、KYC 与支付接口
+  - DOMAIN-SUFFIX,paymaya.com
+  # Voyager（Maya 母公司后端核心 API）
+  - DOMAIN-SUFFIX,voyagerapis.com
+  # Maya App 专属 Sendbird 客服与消息通道（共享平台精确匹配）
+  - DOMAIN,api-dbf8849d-7743-453f-88dd-a4ffe93ff9cb.sendbird.com
