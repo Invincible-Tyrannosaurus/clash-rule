@@ -98,3 +98,6 @@ payload:
 
   # PandaPT（熊猫 PT，Tracker 等）
   - DOMAIN-SUFFIX,pandapt.net
+
+  # 5278 BT/PT Tracker（直连可达，避免被 GeoNonCN 送进机场代理）
+  - DOMAIN,tracker.5278.cc

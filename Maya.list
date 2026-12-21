@@ -10,3 +10,9 @@ DOMAIN-SUFFIX,paymaya.com
 DOMAIN-SUFFIX,voyagerapis.com
 # Maya App 专属 Sendbird 客服与消息通道（共享平台精确匹配）
 DOMAIN,api-dbf8849d-7743-453f-88dd-a4ffe93ff9cb.sendbird.com
+# Maya 实名认证与业务 S3 附件桶（防被上游 GlobalMedia 的 amazonaws.com 泛规则拉走；精确匹配）
+DOMAIN,paymaya-production.s3.ap-southeast-1.amazonaws.com
+DOMAIN,kyc-cms-bucket-production.s3.ap-southeast-1.amazonaws.com
+DOMAIN,kyc-cms-bucket-test.s3.ap-southeast-1.amazonaws.com
+# Maya 出口 IP 自检接口（家里仅注册设备调用，保持与 Maya 主 API 同出口；精确匹配）
+DOMAIN,checkip.amazonaws.com

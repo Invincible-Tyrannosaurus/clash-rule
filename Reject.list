@@ -64,8 +64,6 @@ DOMAIN-SUFFIX,uompro.easeus.com
 # EaseUS 订单
 DOMAIN-SUFFIX,order.easeus.com
 
-# curl 官网（EaseUS 相关调用）
-DOMAIN-SUFFIX,curl.haxx.se
 
 # EaseUS 购买页
 DOMAIN-SUFFIX,buy.easeus.com

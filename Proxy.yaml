@@ -247,3 +247,15 @@ payload:
   - DOMAIN,dl.google.com
   # jsDelivr 开源静态资源 CDN（截在上游 Direct_Blackmatrix 前，直连频繁断连）
   - DOMAIN,cdn.jsdelivr.net
+
+  # Google FCM 备用推送通道（与 mtalk.google.com 统一走代理，避免被 Direct_Blackmatrix 拉直连失败）
+  - DOMAIN,alt1-mtalk.google.com
+  - DOMAIN,alt2-mtalk.google.com
+  - DOMAIN,alt3-mtalk.google.com
+  - DOMAIN,alt4-mtalk.google.com
+  - DOMAIN,alt5-mtalk.google.com
+  - DOMAIN,alt6-mtalk.google.com
+  - DOMAIN,alt7-mtalk.google.com
+  - DOMAIN,alt8-mtalk.google.com
+  # SideStore Anisette 签名续期服务器（海外服务器直连半数失败，精确走代理）
+  - DOMAIN,new.ani.sidestore.io
