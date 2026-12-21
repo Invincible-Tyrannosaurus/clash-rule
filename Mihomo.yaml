@@ -381,8 +381,8 @@ rules:
 - RULE-SET,SG,🇸🇬 狮城节点,no-resolve
 # 固定走韩国节点（韩国本地服务，避免被非标端口拆回直连，远程名单 KR.yaml / KR.list）
 - RULE-SET,KR,🇰🇷 韩国节点,no-resolve
-# Apple Intelligence / Siri ChatGPT 扩展（排在 Direct_Blackmatrix / Proxy_Invincible / Apple 之前，避免地区判定与隐私中继被截去直连或香港节点，远程名单 AppleAI.yaml / AppleAI.list）
-- RULE-SET,AppleAI,🤖 ChatGPT,no-resolve
+# Apple Intelligence / Siri ChatGPT 扩展（排在 Direct_Blackmatrix / Proxy_Invincible / Apple 之前，避免地区判定与隐私中继被截去直连或香港节点；走高速美区 🤖 AI服务，与 ChatGPT App 住宅出口解耦，远程名单 AppleAI.yaml / AppleAI.list）
+- RULE-SET,AppleAI,🤖 AI服务,no-resolve
 - RULE-SET,Direct_Invincible,🎯 全球直连,no-resolve
 - RULE-SET,Oracle,☁️ 甲骨文云,no-resolve
 - RULE-SET,Lan,🎯 全球直连,no-resolve
