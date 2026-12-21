@@ -230,6 +230,8 @@ def rules_to_loon(rules, providers, home_groups):
             local.append(f'{t},{p[1]},{PHONE_MERGE.get(clean(p[2]), clean(p[2]))}')
         elif t in ('DST-PORT', 'MATCH'):
             notes.append(f'{r} → 手机统一 FINAL,漏网之鱼')
+        elif t in ('AND', 'OR', 'NOT'):
+            notes.append(f'跳过复合规则 {r}（手机端由 Loon 自行管理 QUIC/策略）')
         else:
             raise SystemExit(f'不认识的规则：{r}')
     local.append('FINAL,漏网之鱼')

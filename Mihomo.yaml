@@ -381,12 +381,15 @@ rules:
 - RULE-SET,SG,🇸🇬 狮城节点,no-resolve
 # 固定走韩国节点（韩国本地服务，避免被非标端口拆回直连，远程名单 KR.yaml / KR.list）
 - RULE-SET,KR,🇰🇷 韩国节点,no-resolve
-# Apple Intelligence / Siri ChatGPT 扩展（排在 Direct_Blackmatrix / Proxy_Invincible / Apple 之前，避免地区判定与隐私中继被截去直连或香港节点；走高速美区 🤖 AI服务，与 ChatGPT App 住宅出口解耦，远程名单 AppleAI.yaml / AppleAI.list）
+# Apple Intelligence / Siri ChatGPT 扩展（排在 Direct_Blackmatrix / Proxy_Invincible / Apple 之前，避免地区判定与隐私中继被截去直连或香港节点；UDP 443 隐私隧道因西数不转 UDP 精准走支持 UDP 的日韩家宽，TCP 走高速美区 🤖 AI服务，与 ChatGPT App 住宅出口解耦，远程名单 AppleAI.yaml / AppleAI.list）
+- AND,((NETWORK,UDP),(DST-PORT,443),(RULE-SET,AppleAI)),🏠 日韩家宽
 - RULE-SET,AppleAI,🤖 AI服务,no-resolve
 - RULE-SET,Direct_Invincible,🎯 全球直连,no-resolve
 - RULE-SET,Oracle,☁️ 甲骨文云,no-resolve
 - RULE-SET,Lan,🎯 全球直连,no-resolve
 - RULE-SET,IPCheck,🔎 检测,no-resolve
+# 代理流量禁用 QUIC（UDP 443 -> 回落 TCP；原在 nftables hark_quic，迁至代理层以放行前面 AppleAI 的苹果 PCC 隐私隧道，不伤及局域网和直连）
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
 - RULE-SET,Proxy_Invincible,✈️ 节点选择,no-resolve
 - RULE-SET,Custom_Proxy_Classical,✈️ 节点选择,no-resolve
 - RULE-SET,Direct_Blackmatrix,🎯 全球直连,no-resolve
