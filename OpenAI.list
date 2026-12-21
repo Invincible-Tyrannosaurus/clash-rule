@@ -33,6 +33,7 @@ DOMAIN,browser-intake-datadoghq.com
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,openai.qualtrics.com
+DOMAIN-SUFFIX,prodregistryv2.org
 
 # --- ChatGPT 付款（Stripe）：付款页、风控指纹都跟 ChatGPT 走同一个出口；别的网站用 Stripe 付款也走这条
 DOMAIN-SUFFIX,stripe.com

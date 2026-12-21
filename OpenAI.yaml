@@ -35,6 +35,7 @@ payload:
   - DOMAIN,o33249.ingest.sentry.io
   - DOMAIN,o33249.ingest.us.sentry.io
   - DOMAIN,openai.qualtrics.com
+  - DOMAIN-SUFFIX,prodregistryv2.org
 
   # --- ChatGPT 付款（Stripe）：付款页、风控指纹都跟 ChatGPT 走同一个出口，免得换区开会员时 IP 对不上被拦
   #     （以前 m.stripe.network 被 ChinaMax 带去直连，暴露国内 IP）；副作用：别的网站用 Stripe 付款也走这条
