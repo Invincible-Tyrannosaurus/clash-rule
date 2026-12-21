@@ -93,8 +93,6 @@ payload:
   - DOMAIN-SUFFIX,msftncsi.com
   # Steam 连通性测试
   - DOMAIN-SUFFIX,steamconnecttest.com
-  # Apple 私密中继
-  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com
   # HedgeVPN
   - DOMAIN-SUFFIX,hedgevpn.com
 

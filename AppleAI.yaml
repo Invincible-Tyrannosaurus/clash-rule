@@ -1,0 +1,15 @@
+# 由 Mihomo.yaml 引用（家里 / 老家走 🤖 ChatGPT，手机 Loon 走 AI服务）
+# 同步维护 AppleAI.list，排在 Direct_Blackmatrix / Proxy_Invincible / Apple 之前，避免地区判定与隐私中继被截去国内直连或香港节点
+payload:
+  # Apple Intelligence / 地区资格判定（精确单域名，不影响国内高德地图瓦片）
+  - DOMAIN,gspe1-ssl.ls.apple.com
+  # Apple Private Cloud Compute / ChatGPT 扩展隐私中继
+  - DOMAIN-SUFFIX,apple-relay.apple.com
+  - DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net
+  - DOMAIN-SUFFIX,cp4.cloudflare.com
+  # Siri 核心接口与智能建议后端
+  - DOMAIN-SUFFIX,guzzoni.apple.com
+  - DOMAIN-SUFFIX,smoot.apple.com
