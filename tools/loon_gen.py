@@ -203,7 +203,7 @@ def groups_to_loon(groups, filters, manual_proxies=()):
                 f = '所有节点'
             elif name == '冷门地区':
                 f = 'LM冷门地区'
-            elif uses == {'sub-s2'} and code in WD_REGION_FILTER:
+            elif (uses == {'sub-s2'} or name.endswith('备用')) and code in WD_REGION_FILTER:
                 f = WD_REGION_FILTER[code]
             elif code:
                 f = REGION_FILTER[code]
@@ -212,7 +212,7 @@ def groups_to_loon(groups, filters, manual_proxies=()):
             if f not in filters:
                 raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
             if t in ('smart', 'url-test', 'fallback', 'load-balance'):
-                iv = 900 if uses == {'sub-s2'} else 600
+                iv = 900 if (uses == {'sub-s2'} or name.endswith('备用')) else 600
                 out.append(f'{name} = url-test,{f},url = https://www.gstatic.com/generate_204,interval = {iv},tolerance = 50{tail}')
             else:
                 # 混合组（如 Line 同时有 proxies 地区组和 use 地区筛选）保留原有 proxies，避免订阅无该地区节点时变 0 节点空组
