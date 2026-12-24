@@ -276,3 +276,9 @@ DOMAIN-SUFFIX,onthemarket.com
 DOMAIN,sys.adspower.net
 # Expo：EAS Update 应用热更新清单接口
 DOMAIN,u.expo.dev
+# T3 Code：登录认证与远程中继服务
+DOMAIN-SUFFIX,t3.codes
+# MESL：机场官网与用户面板
+DOMAIN-SUFFIX,mesl.cloud
+DOMAIN-SUFFIX,meslcloud.com
+DOMAIN-SUFFIX,mesl.one
