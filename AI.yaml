@@ -392,3 +392,7 @@ payload:
   - DOMAIN-SUFFIX,picklemem.com
   # needtoken：第三方多模型 AI API 中转平台
   - DOMAIN-SUFFIX,needtoken.shop
+  # MegaSeek：免费大模型 API 与 SSO 登录
+  - DOMAIN-SUFFIX,megaseek.dev
+  # Pickle：AI 智能体应用官网与接口
+  - DOMAIN-SUFFIX,pickle.com

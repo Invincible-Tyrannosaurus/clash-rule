@@ -97,7 +97,7 @@ PHONE_GROUP_FILTERS = {
     'Paypal': ['US住宅节点', 'US美国节点'],
     'Talkatone': ['US住宅节点', 'US美国节点'],
 }
-HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检'}
+HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检', 'MESL中转前置', 'MESL前置-LC', 'MESL前置-WD'}
 PRIVATE_RULES_START = '# >>> PRIVATE-RULES-START'
 PRIVATE_RULES_END = '# <<< PRIVATE-RULES-END'
 # 私有部分（旧手机配置）插件里的旧组名 → 新组名
@@ -276,10 +276,44 @@ def extract_private_rules(rule_lines):
     return out
 
 
+def bundle_remote_rules(remote):
+    """仅合并相邻且策略完全一致的远程规则，100% 保持匹配顺序不变，大幅减少手机端并发拉取次数。"""
+    bundles = []
+    for url, pol, tag in remote:
+        if bundles and bundles[-1]['policy'] == pol:
+            bundles[-1]['sources'].append({'tag': tag, 'url': url})
+        else:
+            bundles.append({'policy': pol, 'sources': [{'tag': tag, 'url': url}]})
+    pol_cnt = {}
+    out = []
+    for idx, b in enumerate(bundles, 1):
+        pol = b['policy']
+        pol_cnt[pol] = pol_cnt.get(pol, 0) + 1
+        slug = f'r{idx:02d}'
+        # 标签可读且全局唯一
+        if len(b['sources']) == 1:
+            btag = b['sources'][0]['tag']
+        else:
+            btag = f'聚合-{pol}' + (f'-{pol_cnt[pol]}' if pol_cnt[pol] > 1 else '')
+        out.append({'slug': slug, 'policy': pol, 'tag': btag, 'sources': b['sources']})
+    # 去重防同名 tag
+    seen = {}
+    for b in out:
+        t = b['tag']
+        if t in seen:
+            seen[t] += 1
+            b['tag'] = f'{t}-{seen[t]}'
+        else:
+            seen[t] = 1
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--private', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--groups', help='导出的 mihomo 配置（默认经 ssh 读 VM101）')
+    ap.add_argument('--local-rules-base', help='启用本地聚合规则 URL 前缀（如 http://192.168.3.1:8080/api/loon/rule）')
+    ap.add_argument('--rules-manifest', help='输出本地聚合规则清单 JSON 路径')
     a = ap.parse_args()
     home = yaml.safe_load(open(os.path.join(ROOT, 'Mihomo.yaml'), encoding='utf-8'))
     if a.groups:
@@ -343,11 +377,28 @@ def main():
         pol = rl.rsplit(',', 2)[-2] if rl.endswith('no-resolve') else rl.rsplit(',', 1)[-1]
         assert pol in names, f'本地规则 {rl} 的策略 {pol} 不存在'
     stamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    if a.local_rules_base:
+        import json
+        base = a.local_rules_base.rstrip('/')
+        bundles = bundle_remote_rules(remote)
+        if a.rules_manifest:
+            os.makedirs(os.path.dirname(os.path.abspath(a.rules_manifest)), exist_ok=True)
+            with open(a.rules_manifest, 'w', encoding='utf-8') as mf:
+                json.dump({'generated_at': stamp, 'bundles': bundles}, mf, ensure_ascii=False, indent=2)
+        remote_lines = [f'# 由 loon_gen.py 生成（{stamp}）：相邻同策略聚合为 {len(bundles)} 个本地规则包（原 {len(remote)} 条，顺序 100% 不变），由 .1 局域网/Tailscale 毫秒级下发'] + [
+            f"{base}/{b['slug']}?token=__LOON_TOKEN__, policy={b['policy']}, tag={b['tag']}, enabled=true"
+            for b in bundles
+        ] + ['']
+        remote_count_desc = f'{len(bundles)} 个本地聚合包（原 {len(remote)} 条）'
+    else:
+        remote_lines = [f'# 由 loon_gen.py 生成（{stamp}）：顺序与家里 Mihomo.yaml 一致；「手机-」开头的是手机专用'] + [
+            f'{u}, policy={pol}, tag={tag}, enabled=true' for u, pol, tag in remote
+        ] + ['']
+        remote_count_desc = f'{len(remote)}'
     gen = {
         '[Proxy Group]': [f'# 由 clash-rule tools/loon_gen.py 按家里 VM101 策略组生成（{stamp}），不要在手机上改组结构，改家里再重新生成'] + g_lines + [''],
         '[Rule]': priv_rules + ([f'# 由 loon_gen.py 生成（{stamp}）：家里 Mihomo.yaml 的行内规则 + 手机专用；IP 规则一律 no-resolve'] + local + ['']),
-        '[Remote Rule]': [f'# 由 loon_gen.py 生成（{stamp}）：顺序与家里 Mihomo.yaml 一致；「手机-」开头的是手机专用'] +
-                         [f'{u}, policy={pol}, tag={tag}, enabled=true' for u, pol, tag in remote] + [''],
+        '[Remote Rule]': remote_lines,
     }
     out = []
     for s in order:
@@ -362,7 +413,7 @@ def main():
     fd = os.open(a.out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
         f.write(txt)
-    print(f'策略组 {len(g_lines)}，本地规则 {len(local)}，远程规则 {len(remote)} → {a.out}')
+    print(f'策略组 {len(g_lines)}，本地规则 {len(local)}，远程规则 {remote_count_desc} → {a.out}')
     for n in notes:
         print('  说明：' + n)
 

@@ -260,3 +260,19 @@ DOMAIN-SUFFIX,ur.io
 DOMAIN-SUFFIX,qy0.ru
 # Simsalasim：德国 eSIM 运营商官网（候补登记期走常规代理）
 DOMAIN-SUFFIX,simsalasim.de
+# SimpleLogin：邮箱别名服务登录与管理
+DOMAIN-SUFFIX,simplelogin.io
+# MyBrowserAddon：开源浏览器扩展社区与配套页面
+DOMAIN-SUFFIX,mybrowseraddon.com
+# FastProxy：代理服务商官网与后台
+DOMAIN-SUFFIX,fastproxy.io
+# UTM：iOS 虚拟机应用源与官网
+DOMAIN-SUFFIX,getutm.app
+# StikDebug：iOS JIT 启用与设备端调试工具官网
+DOMAIN-SUFFIX,stikdebug.xyz
+# OnTheMarket：英国房产租售门户
+DOMAIN-SUFFIX,onthemarket.com
+# AdsPower：国际版系统配置接口（精确匹配，避免误伤本地 local.adspower.net）
+DOMAIN,sys.adspower.net
+# Expo：EAS Update 应用热更新清单接口
+DOMAIN,u.expo.dev

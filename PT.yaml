@@ -101,3 +101,6 @@ payload:
 
   # 5278 BT/PT Tracker（直连可达，避免被 GeoNonCN 送进机场代理）
   - DOMAIN,tracker.5278.cc
+
+  # inTheShadow (iTS)：私有 PT 站
+  - DOMAIN-SUFFIX,shadowthein.net
