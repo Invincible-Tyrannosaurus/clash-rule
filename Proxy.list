@@ -122,8 +122,6 @@ DOMAIN-SUFFIX,seo99.cc
 DOMAIN-SUFFIX,bbs.north-plus.net
 # 中国数字时代
 DOMAIN-KEYWORD,chinadigitaltimes
-# 我愛78論壇（跳转域）
-DOMAIN-SUFFIX,hboav.com
 # 科技玩家自媒体（软件分享/教程导航）
 DOMAIN-SUFFIX,kejiwanjia.net
 # 台湾工具邦在线小工具站
@@ -165,8 +163,6 @@ DOMAIN-SUFFIX,nordcdn.com
 DOMAIN-KEYWORD,18comic
 # 成人视频维基数据库
 DOMAIN-SUFFIX,avwiki.org
-# 日本 AV 高清中文字幕在线站
-DOMAIN-SUFFIX,avjoy.me
 # 51 吃瓜网（八卦/成人内容站）
 DOMAIN-SUFFIX,51cg1.com
 
@@ -195,8 +191,6 @@ DOMAIN-SUFFIX,open-vsx.org
 DOMAIN-SUFFIX,flightradar24.com
 # Flightradar24 短域名
 DOMAIN-SUFFIX,fr24.com
-# Recombee：MissAV 推荐接口（共享 SaaS 精确匹配）
-DOMAIN,client-rapi-missav.recombee.com
 # Shifter：海外代理服务
 DOMAIN-SUFFIX,shifter.io
 # GoCertify：第三方认证静态资源（精确匹配）
@@ -228,9 +222,6 @@ DOMAIN-SUFFIX,catai.wiki
 DOMAIN-SUFFIX,aiporn.tw
 # OpenBot：桌面端远程协同信令长连接（与主站和 API 统一代理出口）
 DOMAIN,signal-us.openbot.run
-# Surrit：MissAV 视频流分片 CDN（精确匹配节点域，不扩后缀）
-DOMAIN,c.surrit.com
-DOMAIN,d.surrit.com
 # Orca：多 Agent 开发环境工具（直连慢 10 倍）
 DOMAIN-SUFFIX,orca.dev
 # Croli：Agent 启动工具（直连慢 9 倍）
@@ -267,7 +258,5 @@ DOMAIN,api.stytch.com
 DOMAIN-SUFFIX,ur.io
 # 绅士漫画（wnacg）：海外原图图床镜像
 DOMAIN-SUFFIX,qy0.ru
-# hboav 播放器：关联视频分发 CDN（精确匹配）
-DOMAIN,ccccdn.cc
 # Simsalasim：德国 eSIM 运营商官网（候补登记期走常规代理）
 DOMAIN-SUFFIX,simsalasim.de

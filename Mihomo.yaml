@@ -305,6 +305,10 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/AmazonPrimeVideo/AmazonPrimeVideo.yaml
     path: ./rule_provider/AmazonPrimeVideo.yaml
     interval: 86400
+  Local_Media:
+    type: file
+    behavior: classical
+    path: ./rule_provider/Local_Media.yaml
   ChinaMedia:
     type: http
     behavior: classical
@@ -433,6 +437,7 @@ rules:
 - RULE-SET,AmazonPrimeVideo,🎥 亚马逊,no-resolve
 - RULE-SET,ChinaMedia,🌏 国内媒体,no-resolve
 - RULE-SET,IPTVMainland,🌏 国内媒体,no-resolve
+- RULE-SET,Local_Media,🌍 国外媒体,no-resolve
 - RULE-SET,GlobalMedia,🌍 国外媒体,no-resolve
 - RULE-SET,Game,🎮 游戏平台,no-resolve
 - RULE-SET,GeoNonCN,✈️ 节点选择,no-resolve
