@@ -51,6 +51,7 @@ SKIP = {   # 家里有、手机不引用的规则集，及原因
     'Custom_Port_Direct': '作者只出 Clash 格式；手机不做「非标端口直连」，兜底统一走漏网之鱼',
     'Encrypted_DNS_Classical': '会拦掉手机 Loon 自己用的 alidns.com / doh.pub / 223.5.5.5；手机 DNS 由 Loon 统一处理，App 自带 HTTPDNS 由插件屏蔽',
     'SpeedTest_LM': '12-14 手机瘦身去掉冗余测速名单；测速走节点选择或手动切',
+    'Local_Media': '家里本地私有媒体规则集，手机端保留在 private.conf 私有规则段，不进公网仓库',
 }
 GEOSITE_NOTE = {   # 家里的 GEOSITE 规则在手机上由谁兜住
     'category-public-tracker': 'PT / PrivateTracker 名单', 'category-pt': 'PT / PrivateTracker 名单',
@@ -69,6 +70,7 @@ PHONE_EXTRA = {   # (插在家里哪个规则集后面 / 前面, Loon 名单, �
     'before': {'Apple': [(BM + 'TestFlight/TestFlight.list', '节点选择', '手机-TestFlight')]},
 }
 REGION_FILTER = {'hk': 'HK香港节点', 'tw': 'TW台湾节点', 'us': 'US美国节点', 'jp': 'JP日本节点', 'kr': 'KR韩国节点', 'sg': 'SG狮城节点', 'uk': 'UK英国节点', 'th': 'TH泰国节点'}
+WD_REGION_FILTER = {'hk': 'WD香港节点', 'tw': 'WD台湾节点', 'us': 'WD美国节点', 'jp': 'WD日本节点', 'kr': 'WD韩国节点', 'sg': 'WD狮城节点'}
 REGION_KEYS = {'hk': ['香港', 'HK', 'Hong'], 'tw': ['台湾', 'TW', 'Taiwan'], 'us': ['美国', 'USA', 'United States'],
                'jp': ['日本', 'JP', 'Japan'], 'kr': ['韩国', 'KR', 'Korea'], 'sg': ['狮城', '新加坡', 'SG', 'Singapore'],
                'uk': ['英国', 'GBR', 'United Kingdom'], 'th': ['泰国', 'Thailand']}   # 12-14「🏡 英卡住宅」组；Line 组的筛选是泰国
@@ -88,11 +90,14 @@ HOME_ONLY_PROVIDERS = {'vpngate', 'free-front', 'ur-resi', 'home-pool'}
 PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务', '日韩家宽': '狮城节点'}   # 检测：11-21 家里新组，手机跟 AI
 # 12-14：手机上把 AT&T 纯净住宅（US住宅节点）排在 AI / 美卡住宅 / Paypal / Talkatone 首位（保持 select 手动固定不乱跳 IP），且 AI服务保留切台/日/新
 PHONE_GROUP_FILTERS = {
+    'AppleAI-UDP': ['JP日本节点', 'US住宅节点', 'US美国节点'],
     'AI服务': ['US住宅节点', 'US美国节点', 'TW台湾节点', 'JP日本节点', 'SG狮城节点'],
     '美卡住宅': ['US住宅节点', 'US美国节点'],
+    '英卡住宅': ['UK英国节点', 'US住宅节点'],
     'Paypal': ['US住宅节点', 'US美国节点'],
     'Talkatone': ['US住宅节点', 'US美国节点'],
 }
+HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检'}
 PRIVATE_RULES_START = '# >>> PRIVATE-RULES-START'
 PRIVATE_RULES_END = '# <<< PRIVATE-RULES-END'
 # 私有部分（旧手机配置）插件里的旧组名 → 新组名
@@ -181,12 +186,25 @@ def groups_to_loon(groups, filters, manual_proxies=()):
                 if f not in filters:
                     raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
             out.append(f'{name} = select,' + ','.join(fs) + tail)
+        elif name.startswith('WD') and region_of(name) in WD_REGION_FILTER:
+            # 12-24 拍平视频流媒体 WD 优先回落组：直接引用 [Remote Filter]（WD在前、LinkCube主力在后），避免 Loon fallback 嵌套 url-test
+            code = region_of(name)
+            wf, lf = WD_REGION_FILTER[code], REGION_FILTER[code]
+            for f in (wf, lf):
+                if f not in filters:
+                    raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
+            ic_wd = ic or GH + f'Orz-3/mini/master/Color/{code.upper()}.png'
+            tail_wd = f',img-url = {ic_wd}' if ic_wd else ''
+            out.append(f'{name} = fallback,{wf},{lf},url = https://www.gstatic.com/generate_204,interval = 600,max-timeout = 5000{tail_wd}')
         elif g.get('use'):
             code = region_of(g['name']) if t in ('smart', 'url-test', 'fallback', 'load-balance') else region_of(str(g.get('filter', '')))
+            uses = set(g.get('use') or [])
             if name == '指定节点':
                 f = '所有节点'
             elif name == '冷门地区':
                 f = 'LM冷门地区'
+            elif uses == {'sub-s2'} and code in WD_REGION_FILTER:
+                f = WD_REGION_FILTER[code]
             elif code:
                 f = REGION_FILTER[code]
             else:
@@ -194,7 +212,8 @@ def groups_to_loon(groups, filters, manual_proxies=()):
             if f not in filters:
                 raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
             if t in ('smart', 'url-test', 'fallback', 'load-balance'):
-                out.append(f'{name} = url-test,{f},url = https://www.gstatic.com/generate_204,interval = 600,tolerance = 50{tail}')
+                iv = 900 if uses == {'sub-s2'} else 600
+                out.append(f'{name} = url-test,{f},url = https://www.gstatic.com/generate_204,interval = {iv},tolerance = 50{tail}')
             else:
                 # 混合组（如 Line 同时有 proxies 地区组和 use 地区筛选）保留原有 proxies，避免订阅无该地区节点时变 0 节点空组
                 mems = members(g)
@@ -273,10 +292,11 @@ def main():
                               "python3 -c \"import yaml,sys; y=yaml.safe_load(open('/etc/mihomo/config.yaml')); yaml.safe_dump({'proxy-groups': y['proxy-groups']}, sys.stdout, allow_unicode=True)\""],
                              capture_output=True, text=True, check=True).stdout
         cfg = yaml.safe_load(txt)
-    groups = [g for g in cfg['proxy-groups'] if not g.get('hidden')]
-    # 12-14：只引家里专用节点源（VpnGate 家宽、免费前置）的组手机上没有，连同别的组里对它们的引用一起去掉
-    home_only = {g['name'] for g in groups if g.get('use') and set(g['use']) <= HOME_ONLY_PROVIDERS}
-    groups = [dict(g, proxies=[x for x in g.get('proxies') or [] if x not in home_only]) for g in groups if g['name'] not in home_only]
+    # 12-24：hidden 只管前端隐藏，不能在符号表阶段直接丢弃（否则 香港备用 / WD香港 等引用会悬空）；
+    # 只剔除家里专有节点源（vpngate/free-front/ur-resi/home-pool）与家里固定分流口，其余组由后续可达性剪枝决定去留
+    all_groups = cfg['proxy-groups']
+    home_only = {g['name'] for g in all_groups if (g.get('use') and set(g['use']) <= HOME_ONLY_PROVIDERS) or clean(g['name']) in HOME_ONLY_GROUP_NAMES or clean(g['name']).startswith('分流口-')}
+    groups = [dict(g, proxies=[x for x in g.get('proxies') or [] if x not in home_only]) for g in all_groups if g['name'] not in home_only]
     priv = open(a.private, encoding='utf-8').read().split('\n')
     sections, sec = {}, None; order = []
     for l in priv:
@@ -304,6 +324,19 @@ def main():
             notes.append(f'手机上没人用，不生成组：{gl.split(" = ")[0]}')
         g_lines = [gl for gl in g_lines if gl not in drop]
     names = {gl.split(' = ')[0] for gl in g_lines} | manual_proxies | {'DIRECT', 'REJECT'}
+    valid_members = names | filters | {l.split('=')[0].strip() for l in sections.get('[Remote Proxy]', []) if '=' in l and not l.strip().startswith('#')}
+    for gl in g_lines:
+        gname, rhs = gl.split(' = ', 1)
+        head = rhs.split(',img-url')[0].split(',url =')[0].split(',interval =')[0]
+        parts = [x.strip() for x in head.split(',')]
+        gtype, gmems = parts[0], [x for x in parts[1:] if '=' not in x]
+        assert gmems, f'策略组 {gname} 成员为空'
+        for m in gmems:
+            assert m in valid_members, f'策略组 {gname} 引用了不存在的成员：{m}'
+        if gtype in ('fallback', 'url-test'):
+            grp_set = {x.split(' = ')[0] for x in g_lines}
+            for m in gmems:
+                assert m not in grp_set, f'自动策略组 {gname}({gtype}) 不允许嵌套子策略组：{m}'
     for _, pol, tag in remote:
         assert pol in names, f'{tag} 的策略 {pol} 不存在'
     for rl in all_local_rules:
