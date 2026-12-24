@@ -388,3 +388,7 @@ payload:
   - DOMAIN-REGEX,^manus-prod-[a-z0-9]+\.[a-z0-9-]+\.production\.livekit\.cloud$
   # Today AI：上游 GeoSite:cn 误判为国内导致直连报地区不支持
   - DOMAIN-SUFFIX,today.ai
+  # Pickle AI：海外 AI 角色应用接口与头像资源
+  - DOMAIN-SUFFIX,picklemem.com
+  # needtoken：第三方多模型 AI API 中转平台
+  - DOMAIN-SUFFIX,needtoken.shop

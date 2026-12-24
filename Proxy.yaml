@@ -257,3 +257,18 @@ payload:
   - DOMAIN,alt8-mtalk.google.com
   # SideStore Anisette 签名续期服务器（海外服务器直连半数失败，精确走代理）
   - DOMAIN,new.ani.sidestore.io
+  # AdsPower：国际版配置与账号接口（精确匹配，避免误伤本地接口 local.adspower.net）
+  - DOMAIN,api-global.adspower.net
+  - DOMAIN,app-global.adspower.net
+  # ImprovMX：邮件转发状态页（精确匹配，避免把 SMTP 发信子域送入代理）
+  - DOMAIN,status.improvmx.com
+  # Stytch：多租户海外 App 登录认证 API（精确匹配）
+  - DOMAIN,api.stytch.com
+  # URnetwork：去中心化隐私网络官网
+  - DOMAIN-SUFFIX,ur.io
+  # 绅士漫画（wnacg）：海外原图图床镜像
+  - DOMAIN-SUFFIX,qy0.ru
+  # hboav 播放器：关联视频分发 CDN（精确匹配）
+  - DOMAIN,ccccdn.cc
+  # Simsalasim：德国 eSIM 运营商官网（候补登记期走常规代理）
+  - DOMAIN-SUFFIX,simsalasim.de
