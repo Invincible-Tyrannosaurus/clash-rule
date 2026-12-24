@@ -90,7 +90,7 @@ HOME_ONLY_PROVIDERS = {'vpngate', 'free-front', 'ur-resi', 'home-pool'}
 PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务', '日韩家宽': '狮城节点'}   # 检测：11-21 家里新组，手机跟 AI
 # 12-14：手机上把 AT&T 纯净住宅（US住宅节点）排在 AI / 美卡住宅 / Paypal / Talkatone 首位（保持 select 手动固定不乱跳 IP），且 AI服务保留切台/日/新
 PHONE_GROUP_FILTERS = {
-    'AppleAI-UDP': ['JP日本节点', 'US住宅节点', 'US美国节点'],
+    'AppleAI-UDP': ['AppleAI节点', 'US住宅节点', 'JP日本节点'],
     'AI服务': ['US住宅节点', 'US美国节点', 'TW台湾节点', 'JP日本节点', 'SG狮城节点'],
     '美卡住宅': ['US住宅节点', 'US美国节点'],
     '英卡住宅': ['UK英国节点', 'US住宅节点'],
