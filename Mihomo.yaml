@@ -381,8 +381,8 @@ rules:
 # HA 推送中转与在线检测（直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙）
 - DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
 - DOMAIN,checkonline.home-assistant.io,✈️ 节点选择
-# Maya / PayMaya（菲律宾数字银行与支付账户，直连超时，家里固定走干净家宽出口，远程名单 Maya.yaml / Maya.list）
-- RULE-SET,Maya,🏠 日韩家宽,no-resolve
+# Maya / PayMaya（菲律宾数字银行与支付账户，直连超时，走隐藏组「🏠 Maya专线」：优先菲律宾家宽，备选菲律宾节点与日本家宽）
+- RULE-SET,Maya,🏠 Maya专线,no-resolve
 # 固定走狮城节点（东南亚/菲律宾等近新加坡入口的 App 与接口，远程名单 SG.yaml / SG.list）
 - RULE-SET,SG,🇸🇬 狮城节点,no-resolve
 # 固定走韩国节点（韩国本地服务，避免被非标端口拆回直连，远程名单 KR.yaml / KR.list）

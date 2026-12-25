@@ -24,7 +24,5 @@ DOMAIN,sg1.clevertap-prod.com
 DOMAIN,mobile-sdk-lib-ap-2.brilliantcollector.com
 DOMAIN,afs.ampaeservices.com
 DOMAIN,fraud-api.dyneti.com
-# Maya 专属 AppsFlyer 归因与配置子域（仅限 wsdbn4 前缀，同步放行防被广告库/插件误拦）
-DOMAIN,wsdbn4.inapps.appsflyersdk.com
-DOMAIN,wsdbn4.launches.appsflyersdk.com
-DOMAIN,wsdbn4.cdn-settings.appsflyersdk.com
+# Maya 专属 AppsFlyer 归因与配置全子域（Loon 3.x 通配符覆盖 wsdbn4 前缀下所有子域）
+DOMAIN-WILDCARD,wsdbn4.*.appsflyersdk.com
