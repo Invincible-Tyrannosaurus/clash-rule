@@ -97,7 +97,7 @@ PHONE_GROUP_FILTERS = {
     'Paypal': ['US住宅节点', 'US美国节点'],
     'Talkatone': ['US住宅节点', 'US美国节点'],
 }
-HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '商业日韩家宽', 'Maya专线', 'Maya菲律宾家宽', 'Maya菲律宾备选', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检', 'MESL中转前置', 'MESL前置-LC', 'MESL前置-WD'}
+HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '商业日韩家宽', 'Maya菲律宾家宽', 'Maya菲律宾备选', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检', 'MESL中转前置', 'MESL前置-LC', 'MESL前置-WD'}
 PRIVATE_RULES_START = '# >>> PRIVATE-RULES-START'
 PRIVATE_RULES_END = '# <<< PRIVATE-RULES-END'
 # 私有部分（旧手机配置）插件里的旧组名 → 新组名
@@ -196,6 +196,12 @@ def groups_to_loon(groups, filters, manual_proxies=()):
             ic_wd = ic or GH + f'Orz-3/mini/master/Color/{code.upper()}.png'
             tail_wd = f',img-url = {ic_wd}' if ic_wd else ''
             out.append(f'{name} = fallback,{wf},{lf},url = https://www.gstatic.com/generate_204,interval = 600,max-timeout = 5000{tail_wd}')
+        elif name == 'Maya专线':
+            fs = ('PH菲律宾家宽', 'PH菲律宾节点', 'JP家宽节点')
+            for f in fs:
+                if f not in filters:
+                    raise SystemExit(f'私有部分 [Remote Filter] 里没有 {f}')
+            out.append(f'{name} = fallback,{",".join(fs)},url = https://www.gstatic.com/generate_204,interval = 300,max-timeout = 3000,hidden = true')
         elif g.get('use'):
             code = region_of(g['name']) if t in ('smart', 'url-test', 'fallback', 'load-balance') else region_of(str(g.get('filter', '')))
             uses = set(g.get('use') or [])
