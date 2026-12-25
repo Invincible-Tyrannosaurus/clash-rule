@@ -386,14 +386,12 @@ DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,h2o.ai
 DOMAIN-SUFFIX,jetbrains.ai
 DOMAIN-SUFFIX,jules.google.com
-DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 DOMAIN-SUFFIX,lmstudio.ai
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,magnific.com
 DOMAIN-SUFFIX,marscode.com
-DOMAIN-SUFFIX,moonshot.ai
 DOMAIN-SUFFIX,mozilla.ai
 DOMAIN-SUFFIX,notebook.google
 DOMAIN-SUFFIX,notebook.google.com
@@ -474,3 +472,5 @@ DOMAIN-SUFFIX,needtoken.shop
 DOMAIN-SUFFIX,megaseek.dev
 # Pickle：AI 智能体应用官网与接口
 DOMAIN-SUFFIX,pickle.com
+# Manus：LiveKit 实时会话通道（Loon 3.x 通配符对应 AI.yaml 正则，防手机落入漏网之鱼）
+DOMAIN-WILDCARD,manus-prod-*.production.livekit.cloud

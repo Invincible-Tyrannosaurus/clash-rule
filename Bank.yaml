@@ -24,5 +24,8 @@ payload:
   - DOMAIN,eu01-cdn.zimperium.com
   # Remitly 后端接口与媒体域
   - DOMAIN-SUFFIX,remitly.io
-  # TransferGo：跨境汇款平台（与 Wise / Remitly 同归银行组）
+  # TransferGo：跨境汇款平台与客服通道（与 Wise / Remitly 同归银行组）
   - DOMAIN-SUFFIX,transfergo.com
+  - DOMAIN,transfergo.zendesk.com
+  # 盈立证券新加坡（uSmart SG，消除日/港漏网横跳）
+  - DOMAIN-SUFFIX,usmartsg.com

@@ -26,7 +26,6 @@ payload:
   - DOMAIN-SUFFIX,host.livekit.cloud
   - DOMAIN-SUFFIX,turn.livekit.cloud
   - DOMAIN-SUFFIX,ai.com
-  - DOMAIN,chat.openai.com.cdn.cloudflare.net
   - DOMAIN,openai-api.arkoselabs.com
   - DOMAIN-KEYWORD,openai
 
@@ -36,6 +35,8 @@ payload:
   - DOMAIN,o33249.ingest.us.sentry.io
   - DOMAIN,openai.qualtrics.com
   - DOMAIN-SUFFIX,prodregistryv2.org
+  # Persona 身份核验（OpenAI 实名认证通道，避免同秒掉进香港禁区）
+  - DOMAIN-SUFFIX,withpersona.com
 
   # --- ChatGPT 付款（Stripe）：付款页、风控指纹都跟 ChatGPT 走同一个出口，免得换区开会员时 IP 对不上被拦
   #     （以前 m.stripe.network 被 ChinaMax 带去直连，暴露国内 IP）；副作用：别的网站用 Stripe 付款也走这条

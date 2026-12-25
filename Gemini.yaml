@@ -55,6 +55,7 @@ payload:
   - DOMAIN-SUFFIX,stitch.withgoogle.com
   - DOMAIN,colab.research.google.com
   - DOMAIN-SUFFIX,colab.google
+  - DOMAIN-SUFFIX,colab.dev
   - DOMAIN-KEYWORD,generativelanguage
 
   # --- Google Workspace 里的 Gemini（家里记录到的）

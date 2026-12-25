@@ -397,8 +397,6 @@ rules:
 # 代理流量禁用 QUIC（UDP 443 -> 回落 TCP；原在 nftables hark_quic，迁至代理层以放行前面 AppleAI 的苹果 PCC 隐私隧道，不伤及局域网和直连）
 - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
 - RULE-SET,Proxy_Invincible,✈️ 节点选择,no-resolve
-- RULE-SET,Custom_Proxy_Classical,✈️ 节点选择,no-resolve
-- RULE-SET,Direct_Blackmatrix,🎯 全球直连,no-resolve
 - GEOSITE,category-games@cn,🎯 全球直连
 - RULE-SET,Steam_CDN_Classical,🎯 全球直连,no-resolve
 - GEOSITE,category-game-platforms-download,🎯 全球直连
@@ -422,24 +420,30 @@ rules:
 # Braintree 支付接口（补齐外部 PayPal 规则集漏掉的 braintree-api.com，与 PayPal 账号出口保持一致）
 - DOMAIN,payments.braintree-api.com,💵 Paypal
 - RULE-SET,PayPal,💵 Paypal,no-resolve
+# YouTube 排在 Google 与 Bahamut 之前，避免 googlevideo.com / youtubei.googleapis.com / gvt1.com 被截胡
+- RULE-SET,YouTube,📹 油管,no-resolve
 - RULE-SET,Google,🔍 谷歌服务,no-resolve
 - RULE-SET,Apple,🍎 苹果服务,no-resolve
 - RULE-SET,OneDrive,Ⓜ️ 微软网盘,no-resolve
-- RULE-SET,Microsoft,Ⓜ️ 微软服务,no-resolve
-- RULE-SET,XiaoMi,🍘️ 小米服务,no-resolve
 - RULE-SET,Spotify,🎵 Spotify,no-resolve
 - RULE-SET,TikTok,👁️ TikTok,no-resolve
-- RULE-SET,BiliBili,📺 哔哩哔哩,no-resolve
-- RULE-SET,Bahamut,📺 巴哈姆特,no-resolve
-- RULE-SET,YouTube,📹 油管,no-resolve
 - RULE-SET,Netflix,🎥 奈飞,no-resolve
 - RULE-SET,Disney,🎥 迪士尼,no-resolve
 - RULE-SET,AmazonPrimeVideo,🎥 亚马逊,no-resolve
+- RULE-SET,Microsoft,Ⓜ️ 微软服务,no-resolve
+- RULE-SET,XiaoMi,🍘️ 小米服务,no-resolve
+- RULE-SET,BiliBili,📺 哔哩哔哩,no-resolve
+- RULE-SET,Bahamut,📺 巴哈姆特,no-resolve
 - RULE-SET,ChinaMedia,🌏 国内媒体,no-resolve
 - RULE-SET,IPTVMainland,🌏 国内媒体,no-resolve
+# Game 排在 GlobalMedia 之前，避免 akamaized.net / amazonaws.com 截胡 Steam 与暴雪下载域
+- DOMAIN-SUFFIX,ubisoftconnect.com,🎮 游戏平台
+- RULE-SET,Game,🎮 游戏平台,no-resolve
 - RULE-SET,Local_Media,🌍 国外媒体,no-resolve
 - RULE-SET,GlobalMedia,🌍 国外媒体,no-resolve
-- RULE-SET,Game,🎮 游戏平台,no-resolve
+# 通用代理与直连补充包置于专属服务组之后、GeoNonCN 之前，避免 gstatic.com / onedrive.live.com / icloud 关键词截胡专属组
+- RULE-SET,Custom_Proxy_Classical,✈️ 节点选择,no-resolve
+- RULE-SET,Direct_Blackmatrix,🎯 全球直连,no-resolve
 - RULE-SET,GeoNonCN,✈️ 节点选择,no-resolve
 - RULE-SET,DMCA_Sensitive,🎯 全球直连,no-resolve
 - RULE-SET,NTPService,🎯 全球直连,no-resolve

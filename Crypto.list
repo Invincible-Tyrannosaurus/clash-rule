@@ -40,7 +40,8 @@ DOMAIN-KEYWORD,marketwebb
 DOMAIN-KEYWORD,metalpha
 DOMAIN-KEYWORD,mexcsensors
 DOMAIN-KEYWORD,moonpay
-DOMAIN-KEYWORD,moonshot
+DOMAIN-SUFFIX,moonshot.money
+DOMAIN-SUFFIX,moonshot.cc
 DOMAIN-KEYWORD,mystenlabs
 DOMAIN-KEYWORD,mytokenapi
 DOMAIN-KEYWORD,nftgo

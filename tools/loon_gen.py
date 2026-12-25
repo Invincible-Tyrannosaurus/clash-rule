@@ -86,18 +86,18 @@ ICON_FALLBACK = {   # 家里图标不在 Koolson/Qure 时用的公开图标
 }
 ALIAS = {'手动切换': '指定节点'}
 HOME_ONLY_PROVIDERS = {'vpngate', 'free-front', 'ur-resi', 'home-pool'}
-# 家里按 AI 工具分的组（11-18 起）：手机 / Mac 上仍合成一个「AI服务」，规则指向它，不单独生成组；日韩家宽为家里 VpnGate 专有组，手机/Mac 映射狮城节点
-PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务', '日韩家宽': '狮城节点'}   # 检测：11-21 家里新组，手机跟 AI
+# 家里按 AI 工具分的组（11-18 起）：手机 / Mac 上仍合成一个「AI服务」，规则指向它，不单独生成组；日韩家宽在手机映射到「日本节点」与家里纯日本家宽对齐
+PHONE_MERGE = {'ChatGPT': 'AI服务', 'Claude': 'AI服务', 'Gemini': 'AI服务', 'Grok': 'AI服务', '检测': 'AI服务', '日韩家宽': '日本节点'}   # 检测：11-21 家里新组，手机跟 AI
 # 12-14：手机上把 AT&T 纯净住宅（US住宅节点）排在 AI / 美卡住宅 / Paypal / Talkatone 首位（保持 select 手动固定不乱跳 IP），且 AI服务保留切台/日/新
 PHONE_GROUP_FILTERS = {
     'AppleAI-UDP': ['AppleAI节点', 'US住宅节点', 'JP日本节点'],
     'AI服务': ['US住宅节点', 'US美国节点', 'TW台湾节点', 'JP日本节点', 'SG狮城节点'],
     '美卡住宅': ['US住宅节点', 'US美国节点'],
-    '英卡住宅': ['UK英国节点', 'US住宅节点'],
+    '英卡住宅': ['UK住宅节点', 'UK英国节点', 'US住宅节点'],
     'Paypal': ['US住宅节点', 'US美国节点'],
     'Talkatone': ['US住宅节点', 'US美国节点'],
 }
-HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检', 'MESL中转前置', 'MESL前置-LC', 'MESL前置-WD'}
+HOME_ONLY_GROUP_NAMES = {'家宽前置', '美卡前置', '免费双前置', 'UR住宅', '商业日韩家宽', '纯净家宽优先', '日本家宽自动', '韩国家宽自动', 'AppleAI-UDP高速', '节点体检', 'MESL中转前置', 'MESL前置-LC', 'MESL前置-WD'}
 PRIVATE_RULES_START = '# >>> PRIVATE-RULES-START'
 PRIVATE_RULES_END = '# <<< PRIVATE-RULES-END'
 # 私有部分（旧手机配置）插件里的旧组名 → 新组名

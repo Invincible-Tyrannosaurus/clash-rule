@@ -19,12 +19,12 @@ DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN,openaicom.imgix.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,production-openaicom-storage.azureedge.net
-# （Loon / Surge 不支持正则，手机上这条省略）DOMAIN-REGEX,^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$
+# Loon 3.x 支持通配符，补齐手机端异步语音通道，避免落入微软服务分裂
+DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,host.livekit.cloud
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,ai.com
-DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,openai-api.arkoselabs.com
 DOMAIN-KEYWORD,openai
 
@@ -34,6 +34,8 @@ DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,openai.qualtrics.com
 DOMAIN-SUFFIX,prodregistryv2.org
+# Persona 身份核验（OpenAI 实名认证通道，避免同秒掉进香港禁区）
+DOMAIN-SUFFIX,withpersona.com
 
 # --- ChatGPT 付款（Stripe）：付款页、风控指纹都跟 ChatGPT 走同一个出口；别的网站用 Stripe 付款也走这条
 DOMAIN-SUFFIX,stripe.com

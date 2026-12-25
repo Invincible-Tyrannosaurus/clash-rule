@@ -16,3 +16,15 @@ payload:
   - DOMAIN,kyc-cms-bucket-test.s3.ap-southeast-1.amazonaws.com
   # Maya 出口 IP 自检接口（家里仅注册设备调用，保持与 Maya 主 API 同出口；精确匹配）
   - DOMAIN,checkip.amazonaws.com
+  # Voyager（Maya 母公司业务子域，如 ugc.corp.voyager.ph）
+  - DOMAIN-SUFFIX,voyager.ph
+  # Maya 移动端防篡改、反欺诈与推送风控 SDK（精确匹配，消除与主 API 跨国分裂）
+  - DOMAIN,analytics.appdome.com
+  - DOMAIN,sg1.clevertap-prod.com
+  - DOMAIN,mobile-sdk-lib-ap-2.brilliantcollector.com
+  - DOMAIN,afs.ampaeservices.com
+  - DOMAIN,fraud-api.dyneti.com
+  # Maya 专属 AppsFlyer 归因与配置子域（仅限 wsdbn4 前缀，同步放行防被广告库/插件误拦）
+  - DOMAIN,wsdbn4.inapps.appsflyersdk.com
+  - DOMAIN,wsdbn4.launches.appsflyersdk.com
+  - DOMAIN,wsdbn4.cdn-settings.appsflyersdk.com

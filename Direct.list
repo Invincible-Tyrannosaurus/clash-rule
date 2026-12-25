@@ -94,6 +94,9 @@ DOMAIN-SUFFIX,aliapp.org
 DOMAIN-SUFFIX,tanx.com
 # 国内 CDN 调度 uhabo
 DOMAIN-SUFFIX,uhabo.com
+# Kimi / 月之暗面（三端统一国内直连，不再与 AI 组冲突）
+DOMAIN-SUFFIX,moonshot.ai
+DOMAIN-SUFFIX,kimi.ai
 
 # > 影视与媒体
 
@@ -111,8 +114,6 @@ DOMAIN-SUFFIX,hdpianyuan.com
 DOMAIN-SUFFIX,images3.static-bluray.com
 # OpenSubtitles 字幕
 DOMAIN-SUFFIX,opensubtitles.org
-# 日剧综艺 PT 资源站（日本电视节目）
-DOMAIN-SUFFIX,jptvts.us
 # 360 影视资源站（采集源）
 DOMAIN-SUFFIX,360zy.com
 # IntroDB（片头跳过数据库）
@@ -182,8 +183,6 @@ DOMAIN-SUFFIX,9dmsgame.com
 DOMAIN-SUFFIX,macbartender.com
 # Bartender 作者官网
 DOMAIN-SUFFIX,caldis.me
-# iStat Menus（macOS 监控工具）
-DOMAIN-SUFFIX,istatmenus.app
 # 国内 GitHub 加速
 DOMAIN-SUFFIX,ghfast.top
 # 国内 GitHub 加速
@@ -263,8 +262,6 @@ DOMAIN-SUFFIX,mlh.link
 DOMAIN-SUFFIX,api.workos.com
 # WorkOS 认证转发
 DOMAIN-SUFFIX,forwarder.workos.com
-# Notion 图片 CDN
-DOMAIN-SUFFIX,notionusercontent.com
 # Contentful 资源 CDN
 DOMAIN-SUFFIX,ctfassets.net
 # TimeBlocks（韩国手帐 App）图片 CDN

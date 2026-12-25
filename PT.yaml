@@ -65,8 +65,8 @@ payload:
   # Rousi
   - DOMAIN-SUFFIX,rousi.zip
 
-  # 用途不明，待确认
-  - DOMAIN-SUFFIX,www.icc2022.com
+  # ICC2022（PT 站，涵盖裸域与 tracker）
+  - DOMAIN-SUFFIX,icc2022.com
 
   # 用途不明，待确认
   - DOMAIN-SUFFIX,pt.itzmx.com
@@ -80,13 +80,7 @@ payload:
   # PTZone
   - DOMAIN-SUFFIX,ptzone.xyz
 
-  # Leniter 数据同步
-  - DOMAIN-SUFFIX,sync.leniter.org
-
-  # PterClub Tracker 服务器
-  - DOMAIN-SUFFIX,tracker.pterclub.net
-
-  # PterClub（主域）
+  # PterClub（主域，已涵盖 tracker.pterclub.net）
   - DOMAIN-SUFFIX,pterclub.net
 
 ## > 漏网之鱼
@@ -104,3 +98,64 @@ payload:
 
   # inTheShadow (iTS)：私有 PT 站
   - DOMAIN-SUFFIX,shadowthein.net
+
+## > 2026-12-25 全量流量审计补齐（堵住 PT 巡检/签到穿透代理漏洞）
+
+  # 日剧综艺 PT 资源站（原在 Direct.yaml，归位至 PT）
+  - DOMAIN-SUFFIX,jptvts.us
+  # PornBay（原仅在手机私有规则，补齐三端）
+  - DOMAIN-SUFFIX,pornbay.org
+  # 中文/常见 PT 站
+  - DOMAIN-SUFFIX,pt.dhtclub.com
+  - DOMAIN-SUFFIX,dajiao.cyou
+  - DOMAIN-SUFFIX,sunnypt.top
+  - DOMAIN-SUFFIX,htpt.cc
+  - DOMAIN-SUFFIX,okpt.net
+  - DOMAIN-SUFFIX,qingwapt.com
+  - DOMAIN-SUFFIX,qingwapt.org
+  - DOMAIN-SUFFIX,yemapt.org
+  - DOMAIN-SUFFIX,ptvicomo.net
+  - DOMAIN-SUFFIX,pt.gtk.pw
+  - DOMAIN-SUFFIX,azusa.wiki
+  - DOMAIN-SUFFIX,agsvpt.com
+  - DOMAIN-SUFFIX,crabpt.vip
+  - DOMAIN-SUFFIX,ptlgs.org
+  - DOMAIN-SUFFIX,hdwing.org
+  - DOMAIN-SUFFIX,wukongwendao.top
+  - DOMAIN-SUFFIX,t.tosky.club
+  - DOMAIN-SUFFIX,raingfh.top
+  - DOMAIN-SUFFIX,backtorr.com
+  - DOMAIN-SUFFIX,our.kelu.one
+  - DOMAIN-SUFFIX,kimoji.club
+  - DOMAIN-SUFFIX,monikadesign.uk
+  # 海外 PT 站
+  - DOMAIN-SUFFIX,rutracker.org
+  - DOMAIN-SUFFIX,baconbits.org
+  - DOMAIN-SUFFIX,bitbr.cc
+  - DOMAIN-SUFFIX,x-ite.me
+  - DOMAIN-SUFFIX,hdf.world
+  - DOMAIN-SUFFIX,teamhd.org
+  - DOMAIN-SUFFIX,thegeeks.click
+  - DOMAIN-SUFFIX,losslessclub.com
+  - DOMAIN-SUFFIX,cathode-ray.tube
+  - DOMAIN-SUFFIX,bitporn.eu
+  - DOMAIN-SUFFIX,eiga.moi
+  - DOMAIN-SUFFIX,speedapp.io
+  - DOMAIN-SUFFIX,sugoimusic.me
+  - DOMAIN-SUFFIX,gaytor.rent
+  - DOMAIN-SUFFIX,hawke.uno
+  - DOMAIN-SUFFIX,trancetraffic.com
+  - DOMAIN-SUFFIX,star-space.net
+  - DOMAIN-SUFFIX,aither.cc
+  - DOMAIN-SUFFIX,milkie.cc
+  - DOMAIN-SUFFIX,ncore.pro
+  - DOMAIN-SUFFIX,cgpeers.to
+  - DOMAIN-SUFFIX,world-in-hd.net
+  - DOMAIN-SUFFIX,learnflakes.net
+  - DOMAIN-SUFFIX,brokenstones.is
+  - DOMAIN-SUFFIX,happyfappy.net
+  - DOMAIN-SUFFIX,audionews.org
+  - DOMAIN-SUFFIX,lst.gg
+  - DOMAIN-SUFFIX,bemaniso.ws
+  - DOMAIN-SUFFIX,kufirc.com
+  - DOMAIN-SUFFIX,femdomcult.org
