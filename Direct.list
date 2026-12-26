@@ -82,8 +82,9 @@ DOMAIN-SUFFIX,wd-blue.com
 
 # > 国内 App 防误收
 
-# 彩云天气 API（国内服务，防手机 Loon 落入漏网之鱼）
+# 彩云天气 API 与雷达图 CDN（国内服务，防手机 Loon 落入漏网之鱼绕道海外）
 DOMAIN-SUFFIX,cyapi.cn
+DOMAIN-SUFFIX,caiyuncdn.com
 # 中国东方航空
 DOMAIN-KEYWORD,ceair
 # 抖音/今日头条（接口，防 TikTok 规则误收）
