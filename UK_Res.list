@@ -24,3 +24,8 @@ DOMAIN,deployments.stratuscx.com
 DOMAIN,www.messenger.stratuscx.com
 DOMAIN,apps.euw2.pure.cloud
 DOMAIN,api-cdn.euw2.pure.cloud
+# ether.fi（主站、欧洲区接口及 Sardine 反欺诈/设备指纹、Daimo Pay 充值接口与欧洲区活动资源，统一走英国住宅节点）
+DOMAIN-SUFFIX,ether.fi
+DOMAIN-SUFFIX,sardine.ai
+DOMAIN-SUFFIX,daimo.xyz
+DOMAIN,production-cash-promo-assets.s3.eu-west-1.amazonaws.com
