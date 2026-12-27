@@ -23,6 +23,3 @@ DOMAIN,sm-v4-077-a-gtm.pr.go-esim.com
 DOMAIN-SUFFIX,mnc001.mcc232.pub.3gppnetwork.org
 DOMAIN-SUFFIX,mnc012.mcc232.pub.3gppnetwork.org
 IP-CIDR,188.21.252.238/32,no-resolve
-# Smart 菲律宾 Wi-Fi 通话网关（固定单 IP 203.87.172.185 防 500/4500 拆到两台服务器；配合主路由与防火墙纯 IP 引流走 MS 菲律宾 01；官网/App 见 SG）
-DOMAIN-SUFFIX,mnc003.mcc515.pub.3gppnetwork.org
-IP-CIDR,203.87.172.185/32,no-resolve

@@ -377,6 +377,9 @@ rules:
 - AND,((NETWORK,UDP),(DST-PORT,443),(RULE-SET,US_Res)),REJECT
 - RULE-SET,US_Res,🏡 美卡住宅,no-resolve
 - RULE-SET,Bank,🏦 银行,no-resolve
+# Smart 菲律宾 Wi-Fi 通话网关（固定单 IP 203.87.172.185 独立锁死支持 UDP 的 MS 菲律宾 01，不与保号卡组抢出口、不回落直连）
+- DOMAIN-SUFFIX,mnc003.mcc515.pub.3gppnetwork.org,📱 Smart通话
+- IP-CIDR,203.87.172.185/32,📱 Smart通话,no-resolve
 - RULE-SET,KeepSim,📱 保号卡,no-resolve
 # HA 推送中转与在线检测（直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙）
 - DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
