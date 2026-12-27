@@ -72,6 +72,10 @@ DOMAIN-SUFFIX,nvidia.com
 DOMAIN-SUFFIX,aclanthology.org
 # HIBP 密码泄露查询
 DOMAIN-SUFFIX,pwnedpasswords.com
+# OneSignal：App 推送通知注册接口
+DOMAIN,api.onesignal.com
+# Particle Network：Web3 链抽象平台官网
+DOMAIN-SUFFIX,particle.network
 
 # > 网络与代理工具
 
@@ -89,6 +93,8 @@ DOMAIN-KEYWORD,mxwljsq
 DOMAIN-KEYWORD,xtaolabs
 # HedgeVPN
 DOMAIN-SUFFIX,hedgevpn.com
+# Loon：代理工具官网与文档
+DOMAIN-SUFFIX,nsloon.app
 
 # > 人机验证与风控
 
@@ -122,6 +128,10 @@ DOMAIN-KEYWORD,chinadigitaltimes
 DOMAIN-SUFFIX,kejiwanjia.net
 # 台湾工具邦在线小工具站
 DOMAIN-SUFFIX,tw.piliapp.com
+# 菲华网：菲律宾华人新闻资讯与论坛
+DOMAIN-SUFFIX,phhua.com
+# Letterboxd：电影评分与片单社交平台
+DOMAIN-SUFFIX,letterboxd.com
 
 # > BT 与图床
 
@@ -152,6 +162,8 @@ DOMAIN-SUFFIX,sosimhk.com
 DOMAIN-SUFFIX,saily.com
 # Nord 系 CDN（Saily App 用）
 DOMAIN-SUFFIX,nordcdn.com
+# gacco：日本在线视频课程学习平台
+DOMAIN-SUFFIX,gacco.org
 
 # > 成人内容
 
