@@ -24,6 +24,8 @@ DOMAIN-SUFFIX,datasets.imdbws.com
 DOMAIN-SUFFIX,radio-browser.info
 # Roku（精确后缀，避免关键词误伤 herokuapp.com）
 DOMAIN-SUFFIX,roku.com
+# Rotten Tomatoes：影视评分与影评资讯
+DOMAIN-SUFFIX,rottentomatoes.com
 
 # > AI
 
@@ -76,6 +78,8 @@ DOMAIN-SUFFIX,pwnedpasswords.com
 DOMAIN,api.onesignal.com
 # Particle Network：Web3 链抽象平台官网
 DOMAIN-SUFFIX,particle.network
+# RevenueCat：App 订阅与内购校验备用接口
+DOMAIN,api.rc-backup.com
 
 # > 网络与代理工具
 

@@ -394,3 +394,5 @@ payload:
   - DOMAIN-SUFFIX,megaseek.dev
   # Pickle：AI 智能体应用官网与接口
   - DOMAIN-SUFFIX,pickle.com
+  # Hark：AI 助手 Page 托管与预发布域名
+  - DOMAIN-SUFFIX,hark.site
