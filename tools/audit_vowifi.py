@@ -251,9 +251,9 @@ def main() -> int:
             else:
                 print(f"[OK]   {tag} ({tdom}) -> A={lan_a} (真实直连 IP, AAAA=空)")
 
-    # 核对 Mihomo UDP 500/4500 兜底直连安全网
-    has_500 = any("DST-PORT,500" in (r.get("payload") or "") and r.get("proxy") == "DIRECT" for r in rules_list)
-    has_4500 = any("DST-PORT,4500" in (r.get("payload") or "") and r.get("proxy") == "DIRECT" for r in rules_list)
+    # 核对 Mihomo UDP 500/4500 兜底直连安全网（Mihomo /rules 序列化为 ((Network,udp) && (DstPort,500))）
+    has_500 = any("dstport,500" in (r.get("payload") or "").lower() and r.get("proxy") == "DIRECT" for r in rules_list)
+    has_4500 = any("dstport,4500" in (r.get("payload") or "").lower() and r.get("proxy") == "DIRECT" for r in rules_list)
     if has_500 and has_4500:
         print("[OK]   .1 Mihomo 存在 UDP 500/4500 兜底直连安全网规则")
     else:
