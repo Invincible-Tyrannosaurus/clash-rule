@@ -322,7 +322,11 @@ DOMAIN,sidestore.io
 DOMAIN,docs.sidestore.io
 # GH-Proxy：GitHub 国内加速下载镜像（直连省代理流量）
 DOMAIN-SUFFIX,gh-proxy.com
-# 运营商 Wi-Fi 通话网关（ePDG，UDP 500/4500）：固定直连，走代理基本打不通；英国 VOXI 那段在 UK_Res 里先匹配
+# 运营商 Wi-Fi 通话网关（ePDG，UDP 500/4500）：固定直连，走代理基本打不通；英国 VOXI / 菲律宾 Smart / 奥地利 yesss! 在上方优先匹配
 DOMAIN-SUFFIX,pub.3gppnetwork.org
-# AT&T Wi-Fi 通话网关（Red Pocket 走 AT&T 网络时用）
+# AT&T Wi-Fi 通话网关及 CNAME 落地别名（Red Pocket 走 AT&T 网络时用）
 DOMAIN,epdg.epc.att.net
+DOMAIN-SUFFIX,att-idns.net
+DOMAIN-SUFFIX,na-att-idns.net
+# Verizon Wi-Fi 通话网关（Red Pocket CDMAV / US Mobile Warp / Visible）
+DOMAIN-SUFFIX,vzwwo.com

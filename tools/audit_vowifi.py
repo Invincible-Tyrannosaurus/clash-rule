@@ -45,10 +45,13 @@ PROXY_EPDG = [
     },
 ]
 
-# 直连型 eSIM（只做 DNS 解析与 AAAA 拦截参考检查）
+# 直连型 eSIM（检查本身 + 上游 CNAME 落地别名在 .1 MosDNS 下均返回真实 IP 且 AAAA 为空，防假 IP 误劫持）
 DIRECT_EPDG = [
-    ("美国 Red Pocket (AT&T)", "epdg.epc.att.net"),
+    ("美国 Red Pocket (AT&T 3gpp)", "epdg.epc.mnc410.mcc310.pub.3gppnetwork.org"),
+    ("美国 Red Pocket (AT&T 直域)", "epdg.epc.att.net"),
+    ("美国 Red Pocket (AT&T CNAME)", "epdg.epc.att-idns.net"),
     ("美国 Red Pocket (T-Mobile)", "epdg.epc.mnc260.mcc310.pub.3gppnetwork.org"),
+    ("美国 Verizon / CDMAV", "wo.vzwwo.com"),
     ("新西兰 One NZ", "epdg.epc.mnc001.mcc530.pub.3gppnetwork.org"),
 ]
 
@@ -106,6 +109,18 @@ def dig(domain: str, server: str, qtype: str = "A") -> list[str]:
             stderr=subprocess.DEVNULL,
         ).strip().splitlines()
         return [x.strip() for x in res if re.match(r"^\d+\.\d+\.\d+\.\d+$", x.strip()) or (qtype == "AAAA" and ":" in x)]
+    except Exception:
+        return []
+
+
+def dig_cnames(domain: str, server: str) -> list[str]:
+    try:
+        res = subprocess.check_output(
+            ["dig", "+short", "+time=3", "+tries=1", "A", domain, f"@{server}"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip().splitlines()
+        return [x.strip().rstrip(".") for x in res if x.strip() and not re.match(r"^\d+\.\d+\.\d+\.\d+$", x.strip())]
     except Exception:
         return []
 
@@ -212,16 +227,38 @@ def main() -> int:
         for n in notes:
             print(f"  - 状态: {n}")
 
-    print("\n=== 直连型 eSIM 网关 DNS 检查 ===")
+    print("\n=== 直连型 eSIM 网关 DNS & CNAME 链防假 IP 检查 ===")
+    checked_targets: set[str] = set()
     for name, dom in DIRECT_EPDG:
-        lan_a = dig(dom, PROXY_HOST, "A")
-        lan_aaaa = dig(dom, PROXY_HOST, "AAAA")
-        bad_fake = [x for x in lan_a if x.startswith("28.")]
-        if not lan_a or bad_fake or lan_aaaa:
-            warns += 1
-            print(f"[WARN] {name} ({dom}) -> A={lan_a} AAAA={lan_aaaa}")
-        else:
-            print(f"[OK]   {name} ({dom}) -> A={lan_a} (真实直连 IP, AAAA=空)")
+        targets = [dom]
+        for cn in dig_cnames(dom, "1.1.1.1"):
+            if cn not in targets:
+                targets.append(cn)
+        for tdom in targets:
+            if tdom in checked_targets:
+                continue
+            checked_targets.add(tdom)
+            lan_a = dig(tdom, PROXY_HOST, "A")
+            lan_aaaa = dig(tdom, PROXY_HOST, "AAAA")
+            bad_fake = [x for x in lan_a if x.startswith("28.")]
+            tag = name if tdom == dom else f"{name} -> CNAME"
+            if bad_fake:
+                fails += 1
+                print(f"[FAIL] {tag} ({tdom}) 返回假 IP {bad_fake}（会误走代理！）")
+            elif not lan_a or lan_aaaa:
+                warns += 1
+                print(f"[WARN] {tag} ({tdom}) -> A={lan_a} AAAA={lan_aaaa}")
+            else:
+                print(f"[OK]   {tag} ({tdom}) -> A={lan_a} (真实直连 IP, AAAA=空)")
+
+    # 核对 Mihomo UDP 500/4500 兜底直连安全网
+    has_500 = any("DST-PORT,500" in (r.get("payload") or "") and r.get("proxy") == "DIRECT" for r in rules_list)
+    has_4500 = any("DST-PORT,4500" in (r.get("payload") or "") and r.get("proxy") == "DIRECT" for r in rules_list)
+    if has_500 and has_4500:
+        print("[OK]   .1 Mihomo 存在 UDP 500/4500 兜底直连安全网规则")
+    else:
+        fails += 1
+        print(f"[FAIL] .1 Mihomo 缺少 UDP 500/4500 兜底直连安全网规则 (500={has_500}, 4500={has_4500})")
 
     print("\n=== 老家 .0.254 策略组一致性检查 ===")
     try:

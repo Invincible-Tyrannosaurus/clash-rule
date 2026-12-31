@@ -381,6 +381,9 @@ rules:
 - DOMAIN-SUFFIX,mnc003.mcc515.pub.3gppnetwork.org,📱 Smart通话
 - IP-CIDR,203.87.172.185/32,📱 Smart通话,no-resolve
 - RULE-SET,KeepSim,📱 保号卡,no-resolve
+# 其余运营商 Wi-Fi 通话（IKEv2 UDP 500/4500）兜底直连：需走代理的 VOXI / Smart / yesss! 已在上方精确命中，防止任何未收录 ePDG 别名被 GeoNonCN 误劫持走节点
+- AND,((NETWORK,UDP),(DST-PORT,500)),DIRECT
+- AND,((NETWORK,UDP),(DST-PORT,4500)),DIRECT
 # HA 推送中转与在线检测（直连国内高丢包超时，改走代理；手机端收苹果 APNs 免翻墙）
 - DOMAIN,mobile-apps.home-assistant.io,✈️ 节点选择
 - DOMAIN,checkonline.home-assistant.io,✈️ 节点选择
