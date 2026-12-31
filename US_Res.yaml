@@ -6,8 +6,11 @@ payload:
   # Red Pocket eSIM 写卡服务器（据官方手动激活说明；共享平台精确匹配）：走 AT&T 网络用 IDEMIA，走 T-Mobile 网络用 G+D
   - DOMAIN,rsp-4002.idemia.io
   - DOMAIN,cust-005-v4-prod-atl2.gdsb.net
-  # AT&T Wi-Fi 通话 / E911 开通校验（Red Pocket 走 AT&T 网络时用）
+  # AT&T Wi-Fi 通话 / E911 开通校验与语音信箱（Red Pocket 走 AT&T 网络时用，避免和鉴权请求跨美港分裂）
   - DOMAIN,sentitlement2.mobile.att.net
+  - DOMAIN,attdashboard.wireless.att.com
+  - DOMAIN-SUFFIX,ecom.attccc.com
+  - DOMAIN-SUFFIX,mvm.mobile.att.net
   # Northwest Registered Agent / Corporate Tools：美国公司注册代理、在线客服及同证书支付令牌/客户门户（从 Proxy 迁入美国低风险住宅出口）
   - DOMAIN-SUFFIX,northwestregisteredagent.com
   - DOMAIN-SUFFIX,corporatetools.com
