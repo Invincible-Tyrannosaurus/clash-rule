@@ -329,3 +329,8 @@ payload:
   - DOMAIN-SUFFIX,na-att-idns.net
   # Verizon Wi-Fi 通话网关（Red Pocket CDMAV / US Mobile Warp / Visible）
   - DOMAIN-SUFFIX,vzwwo.com
+  # 国内扫码寄存柜 / 丰巢等高频生活小程序（避免走漏网之鱼绕海外）
+  - DOMAIN-SUFFIX,fcbox.com
+  - DOMAIN-SUFFIX,xiaotie.com
+  - DOMAIN-SUFFIX,wuyoucun.com
+  - DOMAIN-SUFFIX,cunzj.com

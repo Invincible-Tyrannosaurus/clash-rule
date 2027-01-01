@@ -291,3 +291,5 @@ DOMAIN-SUFFIX,axiom.co
 DOMAIN-SUFFIX,supabase.co
 DOMAIN-SUFFIX,supabase.com
 DOMAIN-SUFFIX,clerk.com
+# Notion 图片与附件 CDN（与 Notion 主站统一走代理）
+DOMAIN-SUFFIX,notionusercontent.com
