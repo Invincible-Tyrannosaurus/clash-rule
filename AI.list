@@ -150,10 +150,7 @@ DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,clarkchat.com
 
 # --- 模型平台 / API ---
-# Hugging Face
-DOMAIN-SUFFIX,huggingface.co
-DOMAIN-SUFFIX,hf.co
-DOMAIN-SUFFIX,hf.space
+# Hugging Face 已迁入 ModelDL（走 WD美国）
 # Replicate
 DOMAIN-SUFFIX,replicate.com
 DOMAIN-SUFFIX,replicate.delivery
@@ -235,9 +232,7 @@ DOMAIN-SUFFIX,bfl.ai
 DOMAIN-SUFFIX,blackforestlabs.ai
 # Recraft
 DOMAIN-SUFFIX,recraft.ai
-# Civitai
-# （仅手机 Loon 需要：家里 mihomo 已由 blackmatrix7 规则集覆盖，所以 AI.yaml 里没有这条）
-DOMAIN-SUFFIX,civitai.com
+# Civitai 已迁入 ModelDL（走 WD美国）
 # Tensor.Art
 DOMAIN-SUFFIX,tensor.art
 # SeaArt
@@ -388,7 +383,6 @@ DOMAIN-SUFFIX,jetbrains.ai
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
-DOMAIN-SUFFIX,lmstudio.ai
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,magnific.com
 DOMAIN-SUFFIX,marscode.com
@@ -400,7 +394,6 @@ DOMAIN-SUFFIX,notebooklm.googleapis.com
 DOMAIN-SUFFIX,notegpt.io
 DOMAIN-SUFFIX,novelai.net
 DOMAIN-SUFFIX,oaistatsig.com
-DOMAIN-SUFFIX,ollama.com
 DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,opal.google.com
 # （仅手机 Loon 需要：家里 mihomo 已由 blackmatrix7 规则集覆盖，所以 AI.yaml 里没有这条）
@@ -432,8 +425,7 @@ DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,youmind.ai
 DOMAIN-SUFFIX,youmind.com
 DOMAIN-SUFFIX,youmind.site
-# Civitai（AI 模型分享；black7 Civitai 只含 civitai.com，关键词补全其他域名；从 Proxy 移来）
-DOMAIN-KEYWORD,civitai
+# Civitai 已迁入 ModelDL（走 WD美国）
 # Wabi（Replika 创始人的 AI 助手）
 DOMAIN-SUFFIX,wabi.ai
 DOMAIN-SUFFIX,getwabi.ai

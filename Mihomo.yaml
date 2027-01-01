@@ -65,6 +65,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/AppleAI.yaml
     path: ./rule_provider/AppleAI.yaml
     interval: 86400
+  ModelDL:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/Invincible-Tyrannosaurus/clash-rule/refs/heads/main/ModelDL.yaml
+    path: ./rule_provider/ModelDL.yaml
+    interval: 86400
   Direct_Invincible:
     type: http
     behavior: classical
@@ -409,6 +415,8 @@ rules:
 - GEOSITE,private,🎯 全球直连
 - GEOIP,private,🎯 全球直连,no-resolve
 - RULE-SET,Encrypted_DNS_Classical,⛔ 禁止访问,no-resolve
+# 大模型下载站（Hugging Face / LM Studio / Ollama / Civitai）：统一走 WD美国 大流量线路，不消耗 AI 住宅额度，远程名单 ModelDL.yaml / ModelDL.list
+- RULE-SET,ModelDL,🎬 WD美国,no-resolve
 - RULE-SET,Grok,🤖 Grok,no-resolve
 - RULE-SET,OpenAI,🤖 ChatGPT,no-resolve
 - RULE-SET,Claude,🤖 Claude,no-resolve

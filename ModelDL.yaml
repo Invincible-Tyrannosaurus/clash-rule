@@ -1,0 +1,14 @@
+payload:
+  # 大模型下载站（动辄数 GB 至数十 GB）：家里和手机统一走「🎬 WD美国」（优先 WD 美国最快节点，不消耗 AI 住宅家宽额度）。改规则请改 .yaml，再同步到 ModelDL.list
+
+  # Hugging Face（含 us.aws.cdn.hf.co / cas-bridge.xethub.hf.co / cdn-lfs.hf.co 等全量模型分发 CDN）
+  - DOMAIN-SUFFIX,huggingface.co
+  - DOMAIN-SUFFIX,hf.co
+  - DOMAIN-SUFFIX,hf.space
+  # LM Studio（模型与客户端/扩展大文件下载）
+  - DOMAIN-SUFFIX,lmstudio.ai
+  # Ollama（官网及 registry.ollama.ai 模型仓库）
+  - DOMAIN-SUFFIX,ollama.com
+  - DOMAIN-SUFFIX,ollama.ai
+  # Civitai（AI 模型分享与分发 CDN）
+  - DOMAIN-KEYWORD,civitai

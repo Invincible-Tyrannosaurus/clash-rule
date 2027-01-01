@@ -147,10 +147,7 @@ payload:
   - DOMAIN-SUFFIX,clarkchat.com
 
   # --- 模型平台 / API ---
-  # Hugging Face
-  - DOMAIN-SUFFIX,huggingface.co
-  - DOMAIN-SUFFIX,hf.co
-  - DOMAIN-SUFFIX,hf.space
+  # Hugging Face 已迁入 ModelDL（走 WD美国）
   # Replicate
   - DOMAIN-SUFFIX,replicate.com
   - DOMAIN-SUFFIX,replicate.delivery
@@ -330,14 +327,12 @@ payload:
   - DOMAIN-SUFFIX,grazie.aws.intellij.net
   - DOMAIN-SUFFIX,h2o.ai
   - DOMAIN-SUFFIX,jetbrains.ai
-  - DOMAIN-SUFFIX,lmstudio.ai
   - DOMAIN-SUFFIX,lovart.ai
   - DOMAIN-SUFFIX,magnific.com
   - DOMAIN-SUFFIX,marscode.com
   - DOMAIN-SUFFIX,mozilla.ai
   - DOMAIN-SUFFIX,notegpt.io
   - DOMAIN-SUFFIX,novelai.net
-  - DOMAIN-SUFFIX,ollama.com
   - DOMAIN-SUFFIX,openart.ai
   - DOMAIN-SUFFIX,openspec.dev
   - DOMAIN-SUFFIX,plannotator.ai
@@ -355,8 +350,7 @@ payload:
   - DOMAIN-SUFFIX,youmind.ai
   - DOMAIN-SUFFIX,youmind.com
   - DOMAIN-SUFFIX,youmind.site
-  # Civitai（AI 模型分享；black7 Civitai 只含 civitai.com，关键词补全其他域名；从 Proxy 移来）
-  - DOMAIN-KEYWORD,civitai
+  # Civitai 已迁入 ModelDL（走 WD美国）
   # Wabi（Replika 创始人的 AI 助手）
   - DOMAIN-SUFFIX,wabi.ai
   - DOMAIN-SUFFIX,getwabi.ai
